@@ -57,7 +57,7 @@ a{color:#F7F3EB}a:hover{color:var(--bone)}
 .nav-link:after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,.8,.2,1)}
 a.nav-link:hover{color:var(--bone)}
 a.nav-link:hover:after,.nav-link[aria-current="page"]:after{transform:scaleX(1)}
-.nav-link[aria-current="page"]{color:var(--bone)}
+.nav-link[aria-current="page"]{color:var(--bone)}.nav-link[aria-current="page"]{font-weight:600}
 .nav-link.is-soon{color:rgba(247,243,235,.42);cursor:default}
 .nav-link em{font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);border:1px solid rgba(247,243,235,.16);border-radius:999px;padding:2px 6px}
 .nav-cta{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid rgba(247,204,46,.6);border-radius:999px;font-size:13px;letter-spacing:.04em;text-decoration:none;color:var(--bone);transition:background .25s,color .25s}
@@ -362,7 +362,7 @@ h3{font-weight:500}
 p,li{font-weight:500}
 b,strong{font-weight:600}
 em{font-style:normal}
-.nav-link:after{background:var(--sky)!important}
+.nav-link:after{background:var(--gold)!important}
 /* ---- Typography matched to the new homepage: tighter headings, 1.55 body ---- */
 h1{font-size:clamp(44px,7vw,108px)!important;line-height:1.02!important;letter-spacing:-.01em!important}
 h2{font-size:clamp(32px,4vw,58px)!important;line-height:1.08!important;letter-spacing:-.01em!important}
@@ -431,7 +431,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 /* Hero video: no slow zoom, so the picture stays still and plays smoothly */
 .hero video{animation:none!important;transform:none!important;will-change:auto}
 /* Menu: current page item in bold */
-.sheet a[aria-current="page"]{font-weight:600!important}
+.sheet a:not(.nav-cta){position:relative;width:fit-content;padding-bottom:8px}.sheet a:not(.nav-cta):after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,.8,.2,1)}.sheet a:not(.nav-cta):hover:after,.sheet a[aria-current="page"]:after{transform:scaleX(1)}.sheet a[aria-current="page"]{font-weight:600!important}
 </style>
 <noscript><style>[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
@@ -479,7 +479,8 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <a href="../space-programs/">Space Programs</a>
 
 
-<a href="../about/">About</a>
+<a href="../about/" aria-current="page">About</a>
+<a href="../news/">News</a>
 
 
 <a class="nav-cta" href="#reserve"><i></i>Join Our Mission</a>
@@ -606,7 +607,8 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <a href="../space-programs/">Space Programs</a>
 
 
-<a href="../about/">About</a>
+<a href="../about/" aria-current="page">About</a>
+<a href="../news/">News</a>
 
 
 </nav>
@@ -635,7 +637,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <div class="sheet" id="sf-menu" data-open="{{ menuOpen }}">
 <a href="../" onClick="{{ closeMenu }}">Home</a>
 <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
-<sc-if value="{{ n.ready }}" hint-placeholder-val="{{ true }}"><a href="{{ n.href }}" onClick="{{ closeMenu }}">{{ n.label }}</a></sc-if>
+<sc-if value="{{ n.ready }}" hint-placeholder-val="{{ true }}"><a href="{{ n.href }}" aria-current="{{ n.current }}" onClick="{{ closeMenu }}">{{ n.label }}</a></sc-if>
 <sc-if value="{{ n.soon }}" hint-placeholder-val="{{ false }}"><span class="s">{{ n.label }} <small>Soon</small></span></sc-if>
 </sc-for>
 <a class="nav-cta" href="{{ joinHref }}" onClick="{{ closeMenu }}"><i></i>Join Our Mission</a>
@@ -999,6 +1001,7 @@ class Component extends DCLogic {
       { key: 'venue', label: 'Space Venue', href: '../space-venue/' },
       { key: 'programs', label: 'Space Programs', href: '../space-programs/' },
       { key: 'about', label: 'About', href: '../about/' },
+      { key: 'news', label: 'News', href: '../news/', ready: true },
     ].map((n) => ({ ...n, ready: true, soon: false, current: n.key === 'about' ? 'page' : 'false' })),
       menuOpen: this.state.menuOpen,
       toggleMenu: this.toggleMenu,
@@ -1081,9 +1084,9 @@ mountArtboard('tpl', 'app', Component);
 <script>
 /* Menu: bold the item for the page you are on */
 (function () {
-  function norm(p) { return p.replace(/index\.html$/, '').replace(/\/+$/, '/'); }
+  function norm(p) { var s = p.replace(/index\.html$/, '').replace(/\/+$/, ''); return s === '' ? '/' : s; }
   var here = norm(location.pathname);
-  document.querySelectorAll('.sheet a[href]').forEach(function (a) {
+  document.querySelectorAll('.sheet a[href], a.nav-link[href]').forEach(function (a) {
     try { if (norm(new URL(a.getAttribute('href'), location.href).pathname) === here) a.setAttribute('aria-current', 'page'); } catch (e) {}
   });
 })();

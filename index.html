@@ -57,7 +57,7 @@ a{color:#F7F3EB}a:hover{color:var(--bone)}
 .nav-link:after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,.8,.2,1)}
 a.nav-link:hover{color:var(--bone)}
 a.nav-link:hover:after,.nav-link[aria-current="page"]:after{transform:scaleX(1)}
-.nav-link[aria-current="page"]{color:var(--bone)}
+.nav-link[aria-current="page"]{color:var(--bone)}.nav-link[aria-current="page"]{font-weight:600}
 .nav-link.is-soon{color:rgba(247,243,235,.42);cursor:default}
 .nav-link em{font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);border:1px solid rgba(247,243,235,.16);border-radius:999px;padding:2px 6px}
 .nav-cta{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid rgba(247,204,46,.6);border-radius:999px;font-size:13px;letter-spacing:.04em;text-decoration:none;color:var(--bone);transition:background .25s,color .25s}
@@ -536,7 +536,7 @@ h3{font-weight:500}
 p,li{font-weight:500}
 b,strong{font-weight:600}
 em{font-style:normal}
-.nav-link:after{background:var(--sky)!important}
+.nav-link:after{background:var(--gold)!important}
 /* ---- Ascent (from the alternate homepage), scoped to #ascent; media queries preserved ---- */
 #ascent{--white:#F7F3EB;--grey:#D2CFC8;--line:rgba(247,243,235,.13);--bone:#F7F3EB;--mute:#999792;position:relative;font-family:var(--sans)}
 #ascent{position:relative;height:820vh;margin-top:0}
@@ -705,7 +705,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 @keyframes heroBob{0%,100%{transform:translateY(0) scale(1.03)}50%{transform:translateY(-10px) scale(1.03)}}
 .hero video.is-held{animation:heroBob 7s ease-in-out infinite!important;transform:none}
 /* Menu: current page item in bold */
-.sheet a[aria-current="page"]{font-weight:600!important}
+.sheet a:not(.nav-cta){position:relative;width:fit-content;padding-bottom:8px}.sheet a:not(.nav-cta):after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,.8,.2,1)}.sheet a:not(.nav-cta):hover:after,.sheet a[aria-current="page"]:after{transform:scaleX(1)}.sheet a[aria-current="page"]{font-weight:600!important}
 /* Opening space: full demonstration flight beside the statement */
 .statement .demo{position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);width:min(40vw,700px);z-index:2}
 .statement .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
@@ -757,7 +757,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 
 </header>
 <div class="sheet" id="rs-menu" data-open="false">
-<a href="./">Home</a>
+<a href="./" aria-current="page">Home</a>
 
 <a href="spaceflight/">Spaceflight</a>
 
@@ -772,6 +772,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 
 
 <a href="about/">About</a>
+<a href="news/">News</a>
 
 
 <a class="nav-cta" href="spaceflight/#reserve"><i></i>Join Our Mission</a>
@@ -904,8 +905,8 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <div><h2>Updates on our missions</h2></div>
 </div>
 <div class="news">
-<a class="story" href="#flight-video" target="_blank" rel="noopener" aria-label="Watch the full demonstration flight on YouTube"><div class="img"><img src="assets/poster-ascent.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"></path></svg></span></div><div class="t"><span class="mono">2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Watch the full flight</span></div></a>
-<article class="story"><div class="img"><img src="assets/florida.jpg" alt="A Space Balloon above Florida" loading="lazy"></div><div class="t"><span class="mono">Announcement</span><h3>Rise acquires Space Perspective</h3></div></article>
+<a class="story" href="news/update-flight/" aria-label="Read: successful demonstration flight of the fully operational spaceship"><div class="img"><img src="assets/poster-ascent.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"></div><div class="t"><span class="mono">2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Read the post</span></div></a>
+<a class="story" href="news/update-space-perspective/"><div class="img"><img src="assets/florida.jpg" alt="A Space Balloon above Florida" loading="lazy"></div><div class="t"><span class="mono">Announcement</span><h3>Rise acquires Space Perspective</h3><span class="more">Read the post</span></div></a>
 </div>
 </section>
 
@@ -933,7 +934,8 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <footer class="foot">
 <img loading="lazy" decoding="async" src="assets/rise-logo-nav.png" alt="Rise Space">
 <nav aria-label="Footer">
-<a href="spaceflight/">Spaceflight</a><a href="spaceship/">Spaceship</a><a href="space-venue/">Space Venue</a><a href="space-programs/">Space Programs</a><a href="about/">About</a><a href="spaceflight/#reserve">Contact us</a>
+<a href="spaceflight/">Spaceflight</a><a href="spaceship/">Spaceship</a><a href="space-venue/">Space Venue</a><a href="space-programs/">Space Programs</a><a href="about/">About</a>
+<a href="news/">News</a><a href="spaceflight/#reserve">Contact us</a>
 </nav>
 <div class="social" aria-label="Rise on social media"><span class="mono">Follow the mission</span><a class="soc" href="https://www.youtube.com/@RiseSpaceInc" target="_blank" rel="noopener" aria-label="Rise on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"></path></svg></a><span class="soc todo" role="img" aria-label="Rise on LinkedIn (link coming soon)" title="LinkedIn: link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"></path></svg></span><span class="soc todo" role="img" aria-label="Rise on Facebook (link coming soon)" title="Facebook: link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.5V6.6c0-.85.2-1.3 1.5-1.3H17V2.2c-.3-.05-1.4-.2-2.6-.2C11.8 2 10 3.6 10 6.5v2H7.2v3.4H10V22h4V11.9h2.9l.45-3.4z"></path></svg></span><span class="soc todo" role="img" aria-label="Rise on Instagram (link coming soon)" title="Instagram: link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"></circle></svg></span><span class="soc todo" role="img" aria-label="Rise on X (link coming soon)" title="X: link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.18h1.7L7.4 4.73H5.58z"></path></svg></span></div>
 <div class="legal"><span>© Rise 2026</span><a href="#opening">Privacy</a><a href="#opening">Terms</a></div>
@@ -957,9 +959,9 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 
 </header>
 <div class="sheet" id="rs-menu" data-open="{{ menuOpen }}">
-<a href="./" onClick="{{ closeMenu }}">Home</a>
+<a href="./" aria-current="page" onClick="{{ closeMenu }}">Home</a>
 <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
-<sc-if value="{{ n.ready }}" hint-placeholder-val="{{ true }}"><a href="{{ n.href }}" onClick="{{ closeMenu }}">{{ n.label }}</a></sc-if>
+<sc-if value="{{ n.ready }}" hint-placeholder-val="{{ true }}"><a href="{{ n.href }}" aria-current="{{ n.current }}" onClick="{{ closeMenu }}">{{ n.label }}</a></sc-if>
 <sc-if value="{{ n.soon }}" hint-placeholder-val="{{ false }}"><span class="s">{{ n.label }} <small>Soon</small></span></sc-if>
 </sc-for>
 <a class="nav-cta" href="spaceflight/#reserve" onClick="{{ closeMenu }}"><i></i>Join Our Mission</a>
@@ -1092,8 +1094,8 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <div><h2>Updates on our missions</h2></div>
 </div>
 <div class="news">
-<a class="story" href="#flight-video" target="_blank" rel="noopener" aria-label="Watch the full demonstration flight on YouTube"><div class="img"><img src="assets/poster-ascent.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"></path></svg></span></div><div class="t"><span class="mono">2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Watch the full flight</span></div></a>
-<article class="story"><div class="img"><img src="assets/florida.jpg" alt="A Space Balloon above Florida" loading="lazy"></div><div class="t"><span class="mono">Announcement</span><h3>Rise acquires Space Perspective</h3></div></article>
+<a class="story" href="news/update-flight/" aria-label="Read: successful demonstration flight of the fully operational spaceship"><div class="img"><img src="assets/poster-ascent.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"></div><div class="t"><span class="mono">2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Read the post</span></div></a>
+<a class="story" href="news/update-space-perspective/"><div class="img"><img src="assets/florida.jpg" alt="A Space Balloon above Florida" loading="lazy"></div><div class="t"><span class="mono">Announcement</span><h3>Rise acquires Space Perspective</h3><span class="more">Read the post</span></div></a>
 </div>
 </section>
 
@@ -1123,7 +1125,8 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <footer class="foot">
 <img loading="lazy" decoding="async" src="assets/rise-logo-nav.png" alt="Rise Space">
 <nav aria-label="Footer">
-<a href="spaceflight/">Spaceflight</a><a href="spaceship/">Spaceship</a><a href="space-venue/">Space Venue</a><a href="space-programs/">Space Programs</a><a href="about/">About</a><a href="spaceflight/#reserve">Contact us</a>
+<a href="spaceflight/">Spaceflight</a><a href="spaceship/">Spaceship</a><a href="space-venue/">Space Venue</a><a href="space-programs/">Space Programs</a><a href="about/">About</a>
+<a href="news/">News</a><a href="spaceflight/#reserve">Contact us</a>
 </nav>
 <div class="social" aria-label="Rise on social media"><span class="mono">Follow the mission</span><a class="soc" href="https://www.youtube.com/@RiseSpaceInc" target="_blank" rel="noopener" aria-label="Rise on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"></path></svg></a><span class="soc todo" role="img" aria-label="Rise on LinkedIn (link coming soon)" title="LinkedIn: link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"></path></svg></span><span class="soc todo" role="img" aria-label="Rise on Facebook (link coming soon)" title="Facebook: link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.5V6.6c0-.85.2-1.3 1.5-1.3H17V2.2c-.3-.05-1.4-.2-2.6-.2C11.8 2 10 3.6 10 6.5v2H7.2v3.4H10V22h4V11.9h2.9l.45-3.4z"></path></svg></span><span class="soc todo" role="img" aria-label="Rise on Instagram (link coming soon)" title="Instagram: link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"></circle></svg></span><span class="soc todo" role="img" aria-label="Rise on X (link coming soon)" title="X: link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.18h1.7L7.4 4.73H5.58z"></path></svg></span></div>
 <div class="legal"><span>© Rise 2026</span><a href="#{{ firstId }}">Privacy</a><a href="#{{ firstId }}">Terms</a></div>
@@ -1564,6 +1567,7 @@ class Component extends DCLogic {
         { key: 'venue', label: 'Space Venue', href: 'space-venue/', ready: true },
         { key: 'programs', label: 'Space Programs', href: 'space-programs/', ready: true },
         { key: 'about', label: 'About', href: 'about/', ready: true },
+        { key: 'news', label: 'News', href: 'news/', ready: true },
       ].map((n) => ({ ...n, soon: !n.ready, current: 'false' })),
       setRoot: this.setRoot,
       submit: this.submit,
@@ -1885,9 +1889,9 @@ mountArtboard('tpl', 'app', Component);
 <script>
 /* Menu: bold the item for the page you are on */
 (function () {
-  function norm(p) { return p.replace(/index\.html$/, '').replace(/\/+$/, '/'); }
+  function norm(p) { var s = p.replace(/index\.html$/, '').replace(/\/+$/, ''); return s === '' ? '/' : s; }
   var here = norm(location.pathname);
-  document.querySelectorAll('.sheet a[href]').forEach(function (a) {
+  document.querySelectorAll('.sheet a[href], a.nav-link[href]').forEach(function (a) {
     try { if (norm(new URL(a.getAttribute('href'), location.href).pathname) === here) a.setAttribute('aria-current', 'page'); } catch (e) {}
   });
 })();
