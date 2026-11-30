@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon/favicon-192.png">
 <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preload" as="image" href="../assets/programs-hero-poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="../assets/programs-hero-apogee-reverse-poster.jpg" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://risespace.com/#organization","name":"Rise Space","alternateName":"Rise","url":"https://risespace.com/","logo":{"@type":"ImageObject","url":"https://risespace.com/assets/logo.png"},"image":"https://risespace.com/assets/og/og-home.jpg","description":"Rise Space flies people and research to space aboard a spaceship lifted by a Space Balloon, with no rocket: hours above 100,000 ft, splashdown at sea, and a carbon-neutral flight. Rise offers human spaceflight, the first venue in space, and turnkey space programs for governments and researchers.","slogan":"A new kind of space platform","knowsAbout":["Space tourism","Commercial human spaceflight","Space balloons","Stratospheric flight","Events in space","Government space programs","Stratospheric research"],"sameAs":["https://www.youtube.com/@RiseSpaceInc"],"founder":[{"@id":"https://risespace.com/about/#rave-mehta"},{"@id":"https://risespace.com/about/#taber-maccallum"},{"@id":"https://risespace.com/about/#jane-poynter"},{"@id":"https://risespace.com/about/#jonathan-yaney"}]},{"@type":"WebSite","@id":"https://risespace.com/#website","url":"https://risespace.com/","name":"Rise Space","publisher":{"@id":"https://risespace.com/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://risespace.com/space-programs/#webpage","url":"https://risespace.com/space-programs/","name":"Space Programs for Governments & Research | Rise Space","description":"Turnkey national spaceflight programs, human-rated Space Balloons built to NASA standards, and research on every flight at unmatched flight rates.","inLanguage":"en","dateModified":"2026-11-02","mainEntity":{"@id":"https://risespace.com/space-programs/#service"},"isPartOf":{"@id":"https://risespace.com/#website"},"about":{"@id":"https://risespace.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://risespace.com/assets/og/og-space-programs.jpg","width":1200,"height":630},"breadcrumb":{"@id":"https://risespace.com/space-programs/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://risespace.com/space-programs/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://risespace.com/"},{"@type":"ListItem","position":2,"name":"Space Programs","item":"https://risespace.com/space-programs/"}]},{"@type":"Service","@id":"https://risespace.com/space-programs/#service","name":"Rise Space Programs","serviceType":"Government space programs and stratospheric research","provider":{"@id":"https://risespace.com/#organization"},"areaServed":"Worldwide","description":"Turnkey national spaceflight programs, human-rated Space Balloons manufactured to NASA standards, and research instruments flown on every flight at flight rates never before possible.","hasOfferCatalog":{"@type":"OfferCatalog","name":"Programs","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"National Spaceflight Program"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Human-rated Space Balloon manufacturing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Research on every flight"}}]}},{"@type":"Person","@id":"https://risespace.com/about/#rave-mehta","name":"Ravé Mehta","jobTitle":"Chairman and Chief Executive Officer"},{"@type":"Person","@id":"https://risespace.com/about/#taber-maccallum","name":"Taber MacCallum","jobTitle":"Chief Technology Officer"},{"@type":"Person","@id":"https://risespace.com/about/#jane-poynter","name":"Jane Poynter","jobTitle":"Chief Product Officer"},{"@type":"Person","@id":"https://risespace.com/about/#jonathan-yaney","name":"Jonathan Yaney","jobTitle":"Chief Operating Officer"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
@@ -371,6 +371,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 .hero video{animation:none!important;transform:none!important;will-change:auto}
 /* Menu: current page item in bold */
 .sheet a[aria-current="page"]{font-weight:600!important}
+.ref{display:flex;align-items:center;gap:10px}
 </style>
 <noscript><style>[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
@@ -429,7 +430,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 
 
 <section class="hero short" aria-label="Space Programs">
-<video data-hero-loop="3" data-loop="" src="../assets/programs-hero-balloon.mp4" poster="../assets/programs-hero-balloon-poster.jpg" playsinline="" preload="none"></video>
+<video data-hero-loop="3" data-loop="" src="../assets/programs-hero-apogee-reverse.mp4" poster="../assets/programs-hero-apogee-reverse-poster.jpg" playsinline="" preload="none"></video>
 <div class="hero-in">
 
 <h1>Turnkey space programs.</h1>
@@ -442,7 +443,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 
 <section class="sec" aria-label="Programs">
 <article class="prog" data-reveal="">
-<div class="media"><img src="../assets/gov-ship-balloon.jpg" alt="A Space Balloon above the Rise launch vessel at sunset" loading="lazy"><div class="ref mono">Rise training pre-launch</div></div>
+<div class="media"><video src="../assets/programs-national-flight.mp4" poster="../assets/programs-national-flight-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Space Balloon above the Rise launch vessel"></video><div class="ref mono">Rise training pre-launch</div></div>
 <div class="txt"><h2>National Spaceflight Program</h2><p>Rise programs can be sized to fit a Nation’s ambitions, from iconic human spaceflight to groundbreaking research.</p></div>
 </article>
 </section>
@@ -454,7 +455,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <p>Rise manufactures Space Balloons for research, government programs and special projects using proprietary processes and built to NASA standards.</p>
 </div>
 <div class="vids" data-reveal="">
-<figure><video data-loop="" src="../assets/balloon-below.mp4" poster="../assets/balloon-below-poster.jpg" loop="" playsinline="" preload="none"></video><figcaption class="ref mono">Rise spaceflight</figcaption></figure>
+<figure><video data-loop="" src="../assets/programs-hero-loop.mp4" poster="../assets/programs-hero-poster.jpg" loop="" playsinline="" preload="none"></video><figcaption class="ref mono">Rise spaceflight</figcaption></figure>
 <figure><video data-loop="" src="../assets/stratex-launch.mp4" poster="../assets/stratex-launch-poster.jpg" loop="" playsinline="" preload="none"></video><figcaption class="ref mono">StratEx launch</figcaption></figure>
 </div>
 </section>
@@ -584,7 +585,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 
 <!-- HERO -->
 <section class="hero short" aria-label="Space Programs">
-<video data-hero-loop="3" data-loop="" src="../assets/programs-hero-balloon.mp4" poster="../assets/programs-hero-balloon-poster.jpg" autoplay="" muted="" playsinline=""></video>
+<video data-hero-loop="3" data-loop="" src="../assets/programs-hero-apogee-reverse.mp4" poster="../assets/programs-hero-apogee-reverse-poster.jpg" autoplay="" muted="" playsinline=""></video>
 <div class="hero-in">
 
 <h1>Turnkey space programs.</h1>
@@ -597,7 +598,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <!-- PROGRAMS -->
 <section class="sec" aria-label="Programs">
 <article class="prog" data-reveal="">
-<div class="media"><img src="../assets/gov-ship-balloon.jpg" alt="A Space Balloon above the Rise launch vessel at sunset" loading="lazy"><div class="ref mono">Rise training pre-launch</div></div>
+<div class="media"><video src="../assets/programs-national-flight.mp4" poster="../assets/programs-national-flight-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Space Balloon above the Rise launch vessel"></video><div class="ref mono">Rise training pre-launch</div></div>
 <div class="txt"><h2>National Spaceflight Program</h2><p>Rise programs can be sized to fit a Nation’s ambitions, from iconic human spaceflight to groundbreaking research.</p></div>
 </article>
 </section>
@@ -609,7 +610,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <p>Rise manufactures Space Balloons for research, government programs and special projects using proprietary processes and built to NASA standards.</p>
 </div>
 <div class="vids" data-reveal="">
-<figure><video data-loop="" src="../assets/balloon-below.mp4" poster="../assets/balloon-below-poster.jpg" autoplay="" loop="" muted="" playsinline=""></video><figcaption class="ref mono">Rise spaceflight</figcaption></figure>
+<figure><video data-loop="" src="../assets/programs-hero-loop.mp4" poster="../assets/programs-hero-poster.jpg" autoplay="" loop="" muted="" playsinline=""></video><figcaption class="ref mono">Rise spaceflight</figcaption></figure>
 <figure><video data-loop="" src="../assets/stratex-launch.mp4" poster="../assets/stratex-launch-poster.jpg" autoplay="" loop="" muted="" playsinline=""></video><figcaption class="ref mono">StratEx launch</figcaption></figure>
 </div>
 </section>

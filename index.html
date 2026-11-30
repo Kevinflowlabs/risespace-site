@@ -693,6 +693,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 /* Cabin module: photo reference per clip, shown while that clip is active; scroll hint in capitals */
 .cab-ref{position:absolute;z-index:2;right:var(--gut);top:clamp(96px,15vh,140px);opacity:0;transition:opacity .6s ease}
 .cab-shot[data-on="true"] + .cab-ref{opacity:1}
+.cab-ref{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .cab-ctrl .hint{text-transform:uppercase;letter-spacing:.14em}
 /* Altimeter: full frame, no zoom, so the altitude numbers in the footage show; first telemetry cell removed */
 #ascent .fp-media video,#ascent .media video{transform:none!important;object-fit:cover!important}
@@ -708,6 +709,8 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 /* Opening space: full demonstration flight beside the statement */
 .statement .demo{position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);width:min(40vw,700px);z-index:2}
 .statement .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.statement .demo video,.statement .demo-play{border-radius:18px;overflow:hidden}
+.statement .demo-ref{position:absolute;right:0;top:100%;margin-top:16px;white-space:nowrap;display:flex;align-items:center;justify-content:flex-end;gap:10px}
 .statement .big.long,.statement .lede.big2{max-width:min(46vw,640px)}
 @media (max-width:860px){.statement .demo{position:relative;right:auto;top:auto;transform:none;width:100%;margin-top:40px}.statement .big.long,.statement .lede.big2{max-width:none}}
 /* Flight recap: poster covers the video; click fades it away and plays */
@@ -721,6 +724,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 .fv-box{position:relative;width:min(1280px,92vw)}
 .fv-box video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .fv-x{position:absolute;top:-48px;right:0;width:40px;height:40px;border-radius:50%;border:1px solid rgba(247,243,235,.4);background:rgba(0,0,0,.4);color:var(--bone);font-size:24px;line-height:1;cursor:pointer}
+.ref{display:flex;align-items:center;gap:10px}
 </style>
 <noscript><style>[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
@@ -852,7 +856,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <section class="statement" id="demo-flight" aria-label="Our mission">
 <div class="mbg" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/mission-limb.jpg" alt=""></div>
 <p class="big long"><b>We are opening space to more people than ever before,</b> to have the profound experience of seeing Earth in space… safely, comfortably, and together.</p>
-<p class="lede big2">Fewer than <em>800</em> people have ever been to space. Rise is changing that.</p><div class="demo" id="flight-video"><video controls playsinline preload="metadata" src="assets/flight-recap.mp4" aria-label="The full RISE spaceflight, from launch to splashdown"></video><button class="demo-play" type="button" aria-label="Play the full flight"><img src="assets/flight-recap-poster.jpg" alt=""></button></div>
+<p class="lede big2">Fewer than <em>800</em> people have ever been to space. Rise is changing that.</p><div class="demo" id="flight-video"><video controls playsinline preload="metadata" src="assets/flight-recap.mp4" aria-label="The full RISE spaceflight, from launch to splashdown"></video><button class="demo-play" type="button" aria-label="Play the full flight"><img src="assets/flight-recap-poster.jpg" alt=""></button><div class="ref mono demo-ref">Video of Spaceship Neptune spaceflight</div></div>
 </section>
 
 
@@ -1040,7 +1044,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <section class="statement" aria-label="Our mission">
 <div class="mbg" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/mission-limb.jpg" alt=""></div>
 <p class="big long"><b>We are opening space to more people than ever before,</b> to have the profound experience of seeing Earth in space… safely, comfortably, and together.</p>
-<p class="lede big2">Fewer than <em>800</em> people have ever been to space. Rise is changing that.</p><div class="demo" id="flight-video"><video controls playsinline preload="metadata" src="assets/flight-recap.mp4" aria-label="The full RISE spaceflight, from launch to splashdown"></video><button class="demo-play" type="button" aria-label="Play the full flight"><img src="assets/flight-recap-poster.jpg" alt=""></button></div>
+<p class="lede big2">Fewer than <em>800</em> people have ever been to space. Rise is changing that.</p><div class="demo" id="flight-video"><video controls playsinline preload="metadata" src="assets/flight-recap.mp4" aria-label="The full RISE spaceflight, from launch to splashdown"></video><button class="demo-play" type="button" aria-label="Play the full flight"><img src="assets/flight-recap-poster.jpg" alt=""></button><div class="ref mono demo-ref">Video of Spaceship Neptune spaceflight</div></div>
 </section>
 
 <!-- 5 SMOOTH AND SAFE -->
