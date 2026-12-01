@@ -421,7 +421,7 @@ h1{text-transform:none!important}
 .nav-brand img{height:84px!important;transition:height .35s}
 .nav[data-solid="1"] .nav-brand img{height:48px!important}
 .nav[data-solid="1"]{background:rgba(0, 0, 0, 0.3)!important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
-@media (max-width:600px){.nav-cta{padding:0 12px!important;font-size:12px!important}.nav-brand img{height:64px!important}.nav[data-solid="1"] .nav-brand img{height:40px!important}}
+@media (max-width:600px){.nav-cta{padding:0 12px!important;font-size:12px!important}.nav-brand img{height:64px!important}.nav[data-solid="1"] .nav-brand img{height:40px!important}.nav{column-gap:8px!important;gap:8px!important;padding-left:14px!important;padding-right:14px!important;min-width:0!important;max-width:100vw!important;grid-template-columns:auto minmax(0,1fr) auto!important}}
 /* Nav: full-width glass bar when scrolled, as on the Rolls-Royce header (flat edges, 60% black, blur) */
 .nav{top:0!important;left:0!important;right:0!important;transform:none!important;width:auto!important;border-radius:0!important;border:0!important;padding:16px var(--gut)!important;background:none!important;box-shadow:none!important}
 .nav[data-solid="1"]{top:0!important;background:rgba(0, 0, 0, 0.3)!important;border:0!important;box-shadow:none!important;padding:6px var(--gut)!important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
@@ -463,6 +463,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 .cab .detail>div[aria-live]{min-height:240px}
 .cab .spot-list{min-height:96px;align-content:flex-start}
 .ref{display:flex;align-items:center;gap:10px}
+@media (max-width:600px){.nav .nav-cta{white-space:nowrap!important;font-size:11px!important;padding:0 12px!important;gap:6px!important;min-height:38px!important}.nav-brand img{height:40px!important}.nav{column-gap:8px!important;gap:8px!important;padding-left:14px!important;padding-right:14px!important;min-width:0!important;max-width:100vw!important;grid-template-columns:auto minmax(0,1fr) auto!important}}
 </style>
 <noscript><style>[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
@@ -682,7 +683,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <div data-reveal="">
 <div class="cab">
 <div class="cabstage" data-cabstage="" data-drag="false">
-<video data-cabv="" src="../assets/cabin-scrub.mp4" poster="../assets/cabin-scrub-poster.jpg" playsinline="" preload="none"></video>
+<video data-cabv="" src="../assets/cabin-scrub-hq.mp4" poster="../assets/cabin-scrub-hq-poster.jpg" playsinline="" preload="none"></video>
 
 <button class="spot hs" type="button" data-show="true" aria-pressed="true" aria-label="The lounge" style="left: 41%; top: 57%;"><i></i></button>
 
@@ -1043,7 +1044,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <div data-reveal="">
 <div class="cab">
 <div class="cabstage" data-cabstage="" data-drag="{{ cabMoving }}">
-<video data-cabv="" src="../assets/cabin-scrub.mp4" poster="../assets/cabin-scrub-poster.jpg" muted="" playsinline="" preload="auto"></video>
+<video data-cabv="" src="../assets/cabin-scrub-hq.mp4" poster="../assets/cabin-scrub-hq-poster.jpg" muted="" playsinline="" preload="auto"></video>
 <sc-for list="{{ feats }}" as="f" hint-placeholder-count="8">
 <button class="spot hs" type="button" style="left: {{ f.x }}; top: {{ f.y }}" data-show="{{ f.show }}" aria-pressed="{{ f.on }}" aria-label="{{ f.title }}" onClick="{{ f.pick }}"><i></i></button>
 </sc-for>

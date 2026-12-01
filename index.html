@@ -616,7 +616,7 @@ h1{text-transform:none!important}
 .nav-brand img{height:84px!important;transition:height .35s}
 .nav[data-solid="1"] .nav-brand img{height:48px!important}
 .nav[data-solid="1"]{background:rgba(0, 0, 0, 0.3)!important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
-@media (max-width:600px){.nav-cta{padding:0 12px!important;font-size:12px!important}.nav-brand img{height:64px!important}.nav[data-solid="1"] .nav-brand img{height:40px!important}}
+@media (max-width:600px){.nav-cta{padding:0 12px!important;font-size:12px!important}.nav-brand img{height:64px!important}.nav[data-solid="1"] .nav-brand img{height:40px!important}.nav{column-gap:8px!important;gap:8px!important;padding-left:14px!important;padding-right:14px!important;min-width:0!important;max-width:100vw!important;grid-template-columns:auto minmax(0,1fr) auto!important}}
 /* Nav: full-width glass bar when scrolled, as on the Rolls-Royce header (flat edges, 60% black, blur) */
 .nav{top:0!important;left:0!important;right:0!important;transform:none!important;width:auto!important;border-radius:0!important;border:0!important;padding:16px var(--gut)!important;background:none!important;box-shadow:none!important}
 .nav[data-solid="1"]{top:0!important;background:rgba(0, 0, 0, 0.3)!important;border:0!important;box-shadow:none!important;padding:6px var(--gut)!important;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
@@ -725,6 +725,10 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 .fv-box video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .fv-x{position:absolute;top:-48px;right:0;width:40px;height:40px;border-radius:50%;border:1px solid rgba(247,243,235,.4);background:rgba(0,0,0,.4);color:var(--bone);font-size:24px;line-height:1;cursor:pointer}
 .ref{display:flex;align-items:center;gap:10px}
+.fv-x{display:flex;align-items:center;justify-content:center}.fv-x svg{display:block}
+.statement .demo-play::after{content:"";position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid rgba(247,243,235,.5);box-sizing:border-box;pointer-events:none;background-image:linear-gradient(90deg,transparent,transparent);transition:transform .45s cubic-bezier(.16,.8,.2,1),background .3s,border-color .3s}.statement .demo-play::before{content:"";position:absolute;left:calc(50% + 4px);top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #F7F3EB;z-index:1;pointer-events:none}.statement .demo-play:hover::after{transform:scale(1.08);background-color:#FCC448;border-color:#FCC448}.statement .demo-play:hover::before{border-left-color:#000}
+.fv-x{color:#fff;border:1.5px solid #fff;background:rgba(0,0,0,.55)}.fv-x:hover{background:rgba(255,255,255,.15)}
+@media (max-width:600px){.nav .nav-cta{white-space:nowrap!important;font-size:11px!important;padding:0 12px!important;gap:6px!important;min-height:38px!important}.nav-brand img{height:40px!important}.nav{column-gap:8px!important;gap:8px!important;padding-left:14px!important;padding-right:14px!important;min-width:0!important;max-width:100vw!important;grid-template-columns:auto minmax(0,1fr) auto!important}}
 </style>
 <noscript><style>[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
@@ -798,7 +802,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <section class="banner" aria-label="Fully demonstrated">
 <video data-inview="" src="assets/flight-29-flight2.mp4" poster="assets/flight-29-flight2-poster.jpg" loop="" playsinline="" preload="none"></video>
 <div class="say"><h2>Fully demonstrated spaceship lifted by Space Balloon for <em>hours in space.</em></h2>
-<div class="watch"><a class="btn nav-look" href="#flight-video" target="_blank" rel="noopener"><i></i><span>Watch the full demonstration flight</span></a><span class="mono">Best with sound on</span></div></div>
+<div class="watch"><a class="btn nav-look" href="#flight-video" target="_blank" rel="noopener"><i></i><span>Watch the full demonstration flight</span></a></div></div>
 <div class="tag br"><span>Rise demonstration flight</span></div>
 </section>
 
@@ -832,6 +836,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
         <div class="tick" style="bottom:60%">60k</div>
         <div class="tick" style="bottom:80%">80k</div>
         <div class="tick" style="bottom:100%">100k</div>
+        <div class="mk" style="bottom:45%">Airliners</div>
         <div class="mk" style="bottom:60%">Armstrong Line</div>
         <div class="mk" style="bottom:100%">Space · apogee</div>
         <div class="ind"></div>
@@ -843,7 +848,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
       <div class="lcard" data-alt-range="90000,999999"><span class="n">100,000 ft · 30 km</span><h3>Gaze down on Earth’s vivid blue line of air against the deepest black of space.</h3><p>Above about 99% of Earth’s atmosphere. The curve of the planet, the thin blue line of the sky, and the black of space, all at once.</p></div>
       <div class="tele" role="group" aria-label="Live flight telemetry">
         <div><span class="k">Altitude</span><span class="v" id="tel-ft">0 ft</span></div>
-        <div><span class="k">Miles</span><span class="v" id="tel-km">0.0 mi</span></div>
+        <div><span class="k">Kilometers</span><span class="v" id="tel-km">0.0 km</span></div>
         <div><span class="k">Outside air</span><span class="v" id="tel-temp">15 °C</span></div>
         <div><span class="k">Air above you</span><span class="v" id="tel-air">100%</span></div>
       </div>
@@ -865,8 +870,8 @@ h1 + p,h1 + .lede{margin-left:6px!important}
   <div class="cabin-stick">
     <div class="cab-stage">
       <video class="cab-shot" data-on="true" muted playsinline preload="auto" poster="assets/smooth-spaceflight-poster.jpg" src="assets/mod-smooth.mp4"></video><div class="ref mono cab-ref">Rise spaceflight</div>
-      <video class="cab-shot" data-on="false" muted playsinline preload="auto" poster="assets/capsule-hangar-poster.jpg" src="assets/mod-hangar.mp4"></video><div class="ref mono cab-ref">Rise spaceship</div>
-      <video class="cab-shot" data-on="false" muted playsinline preload="auto" poster="assets/lounge-hours-poster.jpg" src="assets/mod-lounge.mp4"></video>
+      <video class="cab-shot" data-on="false" muted playsinline preload="auto" poster="assets/mod-hangar-hq-poster.jpg" src="assets/mod-hangar-hq.mp4"></video><div class="ref mono cab-ref">Rise spaceship</div>
+      <video class="cab-shot" data-on="false" muted playsinline preload="auto" poster="assets/mod-lounge-hq-poster.jpg" src="assets/mod-lounge-hq.mp4"></video>
     </div>
     <div class="cab-head"><h2 id="cab-title">A smooth and safe spaceflight without rockets</h2></div>
     <div class="cab-caption" aria-live="polite">
@@ -905,8 +910,8 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <div><h2>Updates on our missions</h2></div>
 </div>
 <div class="news">
-<a class="story" href="news/update-flight/" aria-label="Read: successful demonstration flight of the fully operational spaceship"><div class="img"><img src="assets/poster-ascent.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"></div><div class="t"><span class="mono">2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Read the post</span></div></a>
 <a class="story" href="news/update-space-perspective/"><div class="img"><img src="assets/florida.jpg" alt="A Space Balloon above Florida" loading="lazy"></div><div class="t"><span class="mono">Announcement</span><h3>Rise acquires Space Perspective</h3><span class="more">Read the post</span></div></a>
+<a class="story" href="news/update-flight/" aria-label="Read: successful demonstration flight of the fully operational spaceship"><div class="img"><img src="assets/poster-ascent.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"></div><div class="t"><span class="mono">2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Read the post</span></div></a>
 </div>
 </section>
 
@@ -921,7 +926,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 
 <form class="form">
 <div class="field"><label for="hm-email">Email</label><input id="hm-email" type="email" autocomplete="email" required=""></div>
-<div class="field"><label for="hm-how">I'm interested in</label><select id="hm-how"><option>Spaceflight</option><option>Space Venue</option><option>Space Programs</option><option>Careers</option><option>Other</option></select></div>
+<div class="field"><label for="hm-how">I'm interested in</label><select id="hm-how"><option>Spaceflight</option><option>Careers</option><option>Other</option></select></div>
 <div class="field full"><label for="hm-msg">Message <span class="lbl-opt">(optional)</span></label><textarea id="hm-msg" rows="3" placeholder="Anything you would like us to know"></textarea></div>
 <button class="btn nav-look" type="submit" style="justify-self:end;grid-column:1 / -1;margin-top:10px"><i></i>Join Our Mission</button>
 </form>
@@ -987,7 +992,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <section class="banner" aria-label="Fully demonstrated">
 <video data-inview="" src="assets/flight-29-flight2.mp4" poster="assets/flight-29-flight2-poster.jpg" loop="" muted="" playsinline="" preload="auto"></video>
 <div class="say"><h2>Fully demonstrated spaceship lifted by Space Balloon for <em>hours in space.</em></h2>
-<div class="watch"><a class="btn nav-look" href="#flight-video" target="_blank" rel="noopener"><i></i><span>Watch the full demonstration flight</span></a><span class="mono">Best with sound on</span></div></div>
+<div class="watch"><a class="btn nav-look" href="#flight-video" target="_blank" rel="noopener"><i></i><span>Watch the full demonstration flight</span></a></div></div>
 <div class="tag br"><span>Rise demonstration flight</span></div>
 </section>
 
@@ -1021,6 +1026,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
         <div class="tick" style="bottom:60%">60k</div>
         <div class="tick" style="bottom:80%">80k</div>
         <div class="tick" style="bottom:100%">100k</div>
+        <div class="mk" style="bottom:45%">Airliners</div>
         <div class="mk" style="bottom:60%">Armstrong Line</div>
         <div class="mk" style="bottom:100%">Space · apogee</div>
         <div class="ind"></div>
@@ -1032,7 +1038,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
       <div class="lcard" data-alt-range="90000,999999"><span class="n">100,000 ft · 30 km</span><h3>Gaze down on Earth’s vivid blue line of air against the deepest black of space.</h3><p>Above about 99% of Earth’s atmosphere. The curve of the planet, the thin blue line of the sky, and the black of space, all at once.</p></div>
       <div class="tele" role="group" aria-label="Live flight telemetry">
         <div><span class="k">Altitude</span><span class="v" id="tel-ft">0 ft</span></div>
-        <div><span class="k">Miles</span><span class="v" id="tel-km">0.0 mi</span></div>
+        <div><span class="k">Kilometers</span><span class="v" id="tel-km">0.0 km</span></div>
         <div><span class="k">Outside air</span><span class="v" id="tel-temp">15 °C</span></div>
         <div><span class="k">Air above you</span><span class="v" id="tel-air">100%</span></div>
       </div>
@@ -1054,8 +1060,8 @@ h1 + p,h1 + .lede{margin-left:6px!important}
   <div class="cabin-stick">
     <div class="cab-stage">
       <video class="cab-shot" data-on="true" muted playsinline preload="auto" poster="assets/smooth-spaceflight-poster.jpg" src="assets/mod-smooth.mp4"></video><div class="ref mono cab-ref">Rise spaceflight</div>
-      <video class="cab-shot" data-on="false" muted playsinline preload="auto" poster="assets/capsule-hangar-poster.jpg" src="assets/mod-hangar.mp4"></video><div class="ref mono cab-ref">Rise spaceship</div>
-      <video class="cab-shot" data-on="false" muted playsinline preload="auto" poster="assets/lounge-hours-poster.jpg" src="assets/mod-lounge.mp4"></video>
+      <video class="cab-shot" data-on="false" muted playsinline preload="auto" poster="assets/mod-hangar-hq-poster.jpg" src="assets/mod-hangar-hq.mp4"></video><div class="ref mono cab-ref">Rise spaceship</div>
+      <video class="cab-shot" data-on="false" muted playsinline preload="auto" poster="assets/mod-lounge-hq-poster.jpg" src="assets/mod-lounge-hq.mp4"></video>
     </div>
     <div class="cab-head"><h2 id="cab-title">A smooth and safe spaceflight without rockets</h2></div>
     <div class="cab-caption" aria-live="polite">
@@ -1094,8 +1100,8 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <div><h2>Updates on our missions</h2></div>
 </div>
 <div class="news">
-<a class="story" href="news/update-flight/" aria-label="Read: successful demonstration flight of the fully operational spaceship"><div class="img"><img src="assets/poster-ascent.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"></div><div class="t"><span class="mono">2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Read the post</span></div></a>
 <a class="story" href="news/update-space-perspective/"><div class="img"><img src="assets/florida.jpg" alt="A Space Balloon above Florida" loading="lazy"></div><div class="t"><span class="mono">Announcement</span><h3>Rise acquires Space Perspective</h3><span class="more">Read the post</span></div></a>
+<a class="story" href="news/update-flight/" aria-label="Read: successful demonstration flight of the fully operational spaceship"><div class="img"><img src="assets/poster-ascent.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"></div><div class="t"><span class="mono">2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Read the post</span></div></a>
 </div>
 </section>
 
@@ -1110,7 +1116,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <sc-if value="{{ notJoined }}" hint-placeholder-val="{{ true }}">
 <form class="form" onSubmit="{{ join }}">
 <div class="field"><label for="hm-email">Email</label><input id="hm-email" type="email" autocomplete="email" required=""></div>
-<div class="field"><label for="hm-how">I'm interested in</label><select id="hm-how"><option>Spaceflight</option><option>Space Venue</option><option>Space Programs</option><option>Careers</option><option>Other</option></select></div>
+<div class="field"><label for="hm-how">I'm interested in</label><select id="hm-how"><option>Spaceflight</option><option>Careers</option><option>Other</option></select></div>
 <div class="field full"><label for="hm-msg">Message <span class="lbl-opt">(optional)</span></label><textarea id="hm-msg" rows="3" placeholder="Anything you would like us to know"></textarea></div>
 <button class="btn nav-look" type="submit" style="justify-self:end;grid-column:1 / -1;margin-top:10px"><i></i>Join Our Mission</button>
 </form>
@@ -1542,9 +1548,9 @@ class Component extends DCLogic {
             s.el.style.setProperty('--alt', (ft / 100000).toFixed(4));
             const a = this.isa(ft);
             if (s.tel.ft) s.tel.ft.textContent = Math.round(ft / 100) * 100 >= 1000 ? (Math.round(ft / 100) * 100).toLocaleString('en-US') + ' ft' : Math.round(ft) + ' ft';
-            if (s.tel.km) s.tel.km.textContent = (ft / 5280).toFixed(1) + ' mi';
+            if (s.tel.km) s.tel.km.textContent = (ft * 0.0003048).toFixed(1) + ' km';
             if (s.tel.temp) s.tel.temp.textContent = (a.c < 0 ? '−' : '') + Math.abs(Math.round(a.c)) + ' °C';
-            if (s.tel.air) s.tel.air.textContent = (a.pct >= 10 ? Math.round(a.pct) : a.pct.toFixed(1)) + '%';
+            if (s.tel.air) s.tel.air.textContent = (a.pct >= 1 ? Math.round(a.pct) : a.pct.toFixed(1)) + '%';
             s.alts.forEach((c) => this.setOn(c.n, ft >= c.a && ft < c.b));
           }
         }
@@ -1602,6 +1608,7 @@ class Component extends DCLogic {
       ],
       ticks: [0, 20000, 40000, 60000, 80000, 100000].map((ft) => ({ pos: pct(ft), label: ft === 0 ? '0' : (ft / 1000) + 'k' })),
       marks: [
+        { pos: pct(45000), label: 'Airliners' },
         { pos: pct(60000), label: 'Armstrong Line' },
         { pos: pct(100000), label: 'Space · apogee' }
       ],
@@ -1817,9 +1824,9 @@ mountArtboard('tpl', 'app', Component);
         section.style.setProperty('--alt', (ft / 100000).toFixed(4));
         var a = isa(ft);
         telFt.textContent = (Math.round(ft / 100) * 100 >= 1000 ? (Math.round(ft / 100) * 100).toLocaleString('en-US') : String(ft)) + ' ft';
-        telKm.textContent = (ft / 5280).toFixed(1) + ' mi';
+        telKm.textContent = (ft * 0.0003048).toFixed(1) + ' km';
         telTemp.textContent = (a.c < 0 ? '−' : '') + Math.abs(Math.round(a.c)) + ' °C';
-        telAir.textContent = (a.pct >= 10 ? Math.round(a.pct) : a.pct.toFixed(1)) + '%';
+        telAir.textContent = (a.pct >= 1 ? Math.round(a.pct) : a.pct.toFixed(1)) + '%';
         cards.forEach(function (c) {
           var r = c.getAttribute('data-alt-range').split(',').map(parseFloat);
           c.setAttribute('data-on', ft >= r[0] && ft < r[1] ? '1' : '0');
@@ -1910,7 +1917,7 @@ mountArtboard('tpl', 'app', Component);
     if (!lb) {
       lb = document.createElement('div');
       lb.className = 'fv-lb';
-      lb.innerHTML = '<div class="fv-back"></div><div class="fv-box"><button class="fv-x" type="button" aria-label="Close video">&times;</button><video controls playsinline preload="auto" src="assets/flight-recap.mp4"></video></div>';
+      lb.innerHTML = '<div class="fv-back"></div><div class="fv-box"><button class="fv-x" type="button" aria-label="Close video"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path></svg></button><video controls playsinline preload="auto" src="assets/flight-recap.mp4"></video></div>';
       document.body.appendChild(lb);
       lb.querySelector('.fv-back').addEventListener('click', close);
       lb.querySelector('.fv-x').addEventListener('click', close);
