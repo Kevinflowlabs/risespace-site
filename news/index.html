@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>News · Rise Space</title>
-<meta name="description" content="News, media and updates from Rise Space: flights, programs, venue and spaceship.">
+<meta name="description" content="News and updates from Rise Space.">
 <meta name="theme-color" content="#000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="News · Rise Space">
-<meta property="og:description" content="News, media and updates from Rise Space: flights, programs, venue and spaceship.">
+<meta property="og:description" content="News and updates from Rise Space.">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon/favicon-192.png">
@@ -414,7 +414,9 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 /* Hero video: no slow zoom, so the picture stays still and plays smoothly */
 .hero video{animation:none!important;transform:none!important;will-change:auto}
 /* Menu: current page item in bold */
-.sheet a:not(.nav-cta){position:relative;width:fit-content;padding-bottom:8px}.sheet a:not(.nav-cta):after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,.8,.2,1)}.sheet a:not(.nav-cta):hover:after,.sheet a[aria-current="page"]:after{transform:scaleX(1)}.sheet a[aria-current="page"]{font-weight:600!important}
+.sheet a:not(.nav-cta){position:relative;width:fit-content;padding-bottom:8px}.sheet a:not(.nav-cta):after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,.8,.2,1)}.sheet a:not(.nav-cta):hover:after{transform:scaleX(1)}.sheet a[aria-current="page"]{padding-left:28px}.sheet a[aria-current="page"]:before{content:"";position:absolute;left:4px;top:calc(50% - 4px);width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}.sheet a[aria-current="page"]{font-weight:600!important}
+@media (max-width:600px){.nav .nav-cta{white-space:nowrap!important;font-size:11px!important;padding:0 12px!important;gap:6px!important;min-height:38px!important}.nav-brand img{height:40px!important}.nav{column-gap:8px!important;gap:8px!important;padding-left:14px!important;padding-right:14px!important;min-width:0!important;max-width:100vw!important;grid-template-columns:auto minmax(0,1fr) auto!important}}
+.btn[type="submit"]{background:transparent!important;color:var(--bone)!important;border:1px solid rgba(247,204,46,.6)!important;border-radius:999px!important}.btn[type="submit"]:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);margin-right:10px;flex:none}.btn[type="submit"]:hover{background:#fff!important;color:#000!important;border-color:#fff!important}.btn[type="submit"]:hover:before{background:#000;box-shadow:none}a.btn:not([href^="#"]){background:var(--gold)!important;border-color:var(--gold)!important;color:#000!important}.btn.nav-look[href^="#"]:hover,.btn.nav-look[href^="#"]:focus-visible,#cab-next:hover,#cab-prev:hover,.icon-btn:hover,.icon-btn:focus-visible,.tab:hover,.tab[aria-pressed="true"],.chipbtn:hover,.chipbtn[aria-pressed="true"]{background:#fff!important;color:#000!important;border-color:#fff!important}.statement .demo-play:hover::after{background-color:#fff;border-color:#fff}.statement .demo-play:hover::before{border-left-color:#000}
 
 .playbtn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0;background:none;color:#fff;text-decoration:none;font-size:16px;font-weight:500;letter-spacing:.01em}
 .playbtn span{border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:3px;transition:border-color .3s}
@@ -459,9 +461,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 .post .next span{font-family:var(--serif);font-size:clamp(26px,3vw,40px);line-height:1.2}
 .post .next:hover span{color:var(--gold)}
 .news-sec .sec-head h2{font-size:clamp(40px,4.6vw,80px)}
-
-@media (max-width:600px){.nav .nav-cta{white-space:nowrap!important;font-size:11px!important;padding:0 12px!important;gap:6px!important;min-height:38px!important}.nav-brand img{height:40px!important}.nav{column-gap:8px!important;gap:8px!important;padding-left:14px!important;padding-right:14px!important;min-width:0!important;max-width:100vw!important;grid-template-columns:auto minmax(0,1fr) auto!important}}
-@media (max-width:600px){.news{grid-template-columns:minmax(0,1fr)!important}.news .story{min-width:0}}
+.news-simple{max-width:980px}.news-simple .news{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.news-simple .story .img{aspect-ratio:1/1}@media (max-width:600px){.news-simple .news{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -492,28 +492,11 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <a class="nav-cta" href="../#reserve"><i></i>Join Our Mission</a>
 </div>
 <main>
-<section class="sec news-hero" aria-label="News">
-<span class="mono">News</span>
-<h1 class="news-title">News &amp; updates.</h1>
-<p class="news-lede">Flights, programs, the venue and the spaceship. Placeholder intro for the news page.</p>
-</section>
-
-<section class="sec" id="media" aria-label="Media">
-<div class="sec-head"><div><span class="mono">Media</span><h2>Updates on our missions</h2></div></div>
-<div class="news">
-<a class="story" href="update-flight/" aria-label="Read: successful demonstration flight of the fully operational spaceship"><div class="img"><img src="../assets/poster-ascent.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"></div><div class="t"><span class="mono">2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Watch the full flight</span></div></a>
-<a class="story" href="update-space-perspective/"><div class="img"><img src="../assets/florida.jpg" alt="A Space Balloon above Florida" loading="lazy"></div><div class="t"><span class="mono">Announcement</span><h3>Rise acquires Space Perspective</h3><span class="more">Read the post</span></div></a>
-</div>
-</section>
-
-<section class="sec news-sec" id="posts" aria-label="Posts">
-<div class="sec-head"><div><span class="mono">Posts</span><h2>From the mission.</h2></div></div>
-<div class="news">
-<a class="story" href="post-1/"><div class="img"><img src="../assets/card-flight-lounge2.jpg" alt="" loading="lazy"></div><div class="t"><span class="mono">Flight · [DATE]</span><h3>Placeholder: the first flights of the season</h3><span class="more">Read the post</span></div></a>
-<a class="story" href="post-2/"><div class="img"><img src="../assets/card-venue-dj2.jpg" alt="" loading="lazy"></div><div class="t"><span class="mono">Space Venue · [DATE]</span><h3>Placeholder: a live broadcast from the cabin</h3><span class="more">Read the post</span></div></a>
-<a class="story" href="post-3/"><div class="img"><img src="../assets/gov-ship-balloon.jpg" alt="" loading="lazy"></div><div class="t"><span class="mono">Programs · [DATE]</span><h3>Placeholder: a national program takes shape</h3><span class="more">Read the post</span></div></a>
-<a class="story" href="post-4/"><div class="img"><img src="../assets/invite.jpg" alt="" loading="lazy"></div><div class="t"><span class="mono">Research · [DATE]</span><h3>Placeholder: what the research flights are teaching us</h3><span class="more">Read the post</span></div></a>
-<a class="story" href="post-5/"><div class="img"><img src="../assets/capsule-hangar-poster.jpg" alt="" loading="lazy"></div><div class="t"><span class="mono">Spaceship · [DATE]</span><h3>Placeholder: inside the spaceship build</h3><span class="more">Read the post</span></div></a>
+<section class="sec news-hero news-simple" aria-label="News">
+<h1 class="news-title">News</h1>
+<div class="news" style="margin-top:50px">
+<a class="story" href="update-space-perspective/"><div class="img"><img src="../assets/neptune-launch-enhanced.jpg" alt="A Space Balloon above Florida" loading="lazy"></div><div class="t"><span class="mono">Announcement</span><h3>Rise acquires Space Perspective</h3><span class="more">Read the post</span></div></a>
+<a class="story" href="update-flight/"><div class="img"><img src="../assets/flt2-view.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"></div><div class="t"><span class="mono">2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Read the post</span></div></a>
 </div>
 </section>
 </main>
@@ -529,7 +512,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <a href="../news/" aria-current="page">News</a>
 </nav>
 <div class="social" aria-label="Rise on social media"><span class="mono">Follow the mission</span><a class="soc" href="https://www.youtube.com/@RiseSpaceInc" target="_blank" rel="noopener" aria-label="Rise on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.5v-7l6 3.5z"></path></svg></a></div>
-<div class="legal"><span>© Rise 2026</span><a href="../#opening">Privacy</a><a href="../#opening">Terms</a><span>Press: <span class="ph">[PRESS EMAIL]</span></span></div>
+<div class="legal"><span>© Rise 2026</span><a href="../#opening">Privacy</a><a href="../#opening">Terms</a><span>Press: <a href="mailto:info@risespace.com">info@risespace.com</a></span></div>
 </footer>
 
 </div>
