@@ -454,7 +454,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 /* Hero video: no slow zoom, so the picture stays still and plays smoothly */
 .hero video{animation:none!important;transform:none!important;will-change:auto}
 /* Menu: current page item in bold */
-.sheet a:not(.nav-cta){position:relative;width:fit-content;padding-bottom:8px}.sheet a:not(.nav-cta):after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,.8,.2,1)}.sheet a:not(.nav-cta):hover:after{transform:scaleX(1)}.sheet a[aria-current="page"]{padding-left:28px}.sheet a[aria-current="page"]:before{content:"";position:absolute;left:4px;top:calc(50% - 4px);width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}.sheet a[aria-current="page"]{font-weight:600!important}
+.sheet a:not(.nav-cta){position:relative;width:fit-content;padding-bottom:8px}.sheet a:not(.nav-cta):after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,.8,.2,1)}.sheet a:not(.nav-cta):hover:after{transform:scaleX(1)}.sheet a[aria-current="page"]:not(.nav-cta){padding-left:28px}.sheet a[aria-current="page"]:not(.nav-cta):before{content:"";position:absolute;left:4px;top:calc(50% - 4px);width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}.sheet a[aria-current="page"]{font-weight:600!important}
 /* Interior hotspots: dots only on the selected point; word buttons and text stay put */
 .cabstage .spot i{background:transparent;box-shadow:none}
 .cabstage .spot:before{display:none}
@@ -895,7 +895,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 
 <form class="form">
 <div class="field"><label for="sf-email">Email</label><input id="sf-email" type="email" autocomplete="email" required=""></div>
-<div class="field"><label for="sf-how">I'm interested in</label><select id="sf-how"><option>Spaceflight</option><option>Space Venue</option><option>Space Programs</option><option>Careers</option><option>Other</option></select></div>
+<div class="field"><label for="sf-how">I'm interested in</label><select id="sf-how"><option>Spaceflight</option><option>Careers</option><option>Other</option></select></div>
 <div class="field full"><label for="sf-msg">Message <span class="lbl-opt">(optional)</span></label><textarea id="sf-msg" rows="3" placeholder="Anything you would like us to know"></textarea></div>
 <button class="btn nav-look" type="submit" style="justify-self:end;grid-column:1 / -1;margin-top:10px"><i></i>Join Our Mission</button>
 </form>
@@ -918,7 +918,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <a href="../news/">News</a>
 </nav>
 <div class="social" aria-label="Rise on social media"><span class="mono">Follow the mission</span><a class="soc" href="https://www.youtube.com/@RiseSpaceInc" target="_blank" rel="noopener" aria-label="Rise on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.5v-7l6 3.5z"></path></svg></a></div>
-<div class="legal"><span>© Rise 2026</span><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><span>Press: <a href="mailto:info@risespace.com">info@risespace.com</a></span></div>
+<div class="legal"><span>© Rise 2026</span><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../media-use/">Media use</a><span>Press: <a href="mailto:info@risespace.com">info@risespace.com</a></span></div>
 </footer>
 
 </div>
@@ -1164,7 +1164,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <sc-if value="{{ notJoined }}" hint-placeholder-val="{{ true }}">
 <form class="form" onSubmit="{{ join }}">
 <div class="field"><label for="sf-email">Email</label><input id="sf-email" type="email" autocomplete="email" required=""></div>
-<div class="field"><label for="sf-how">I'm interested in</label><select id="sf-how"><option>Spaceflight</option><option>Space Venue</option><option>Space Programs</option><option>Careers</option><option>Other</option></select></div>
+<div class="field"><label for="sf-how">I'm interested in</label><select id="sf-how"><option>Spaceflight</option><option>Careers</option><option>Other</option></select></div>
 <div class="field full"><label for="sf-msg">Message <span class="lbl-opt">(optional)</span></label><textarea id="sf-msg" rows="3" placeholder="Anything you would like us to know"></textarea></div>
 <button class="btn nav-look" type="submit" style="justify-self:end;grid-column:1 / -1;margin-top:10px"><i></i>Join Our Mission</button>
 </form>
@@ -1189,7 +1189,7 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 <a href="../news/">News</a>
 </nav>
 <div class="social" aria-label="Rise on social media"><span class="mono">Follow the mission</span><a class="soc" href="https://www.youtube.com/@RiseSpaceInc" target="_blank" rel="noopener" aria-label="Rise on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.5v-7l6 3.5z"></path></svg></a></div>
-<div class="legal"><span>© Rise 2026</span><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><span>Press: <a href="mailto:info@risespace.com">info@risespace.com</a></span></div>
+<div class="legal"><span>© Rise 2026</span><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../media-use/">Media use</a><span>Press: <a href="mailto:info@risespace.com">info@risespace.com</a></span></div>
 </footer>
 
 </div>
@@ -1558,7 +1558,7 @@ mountArtboard('tpl', 'app', Component);
 (function () {
   function norm(p) { var s = p.replace(/index\.html$/, '').replace(/\/+$/, ''); return s === '' ? '/' : s; }
   var here = norm(location.pathname);
-  document.querySelectorAll('.sheet a[href], a.nav-link[href]').forEach(function (a) {
+  document.querySelectorAll('.sheet a[href]:not(.nav-cta), a.nav-link[href]').forEach(function (a) {
     try { if (norm(new URL(a.getAttribute('href'), location.href).pathname) === here) a.setAttribute('aria-current', 'page'); } catch (e) {}
   });
 })();
