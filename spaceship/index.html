@@ -695,15 +695,15 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 
 <button class="spot hs" type="button" data-show="true" aria-pressed="false" aria-label="Your flight, live" style="left: 50%; top: 7%;"><i></i></button>
 
-<button class="spot hs" type="button" data-show="true" aria-pressed="false" aria-label="We bring Earth with us" style="left: 12%; top: 86%;"><i></i></button>
+<button class="spot hs" type="button" data-show="true" aria-pressed="false" aria-label="We bring Earth with us" style="left: 80%; top: 84%;"><i></i></button>
 
-<button class="spot hs" type="button" data-show="false" aria-pressed="false" aria-label="The captain" style="left: 55%; top: 49%;"><i></i></button>
+<button class="spot hs" type="button" data-show="false" aria-pressed="false" aria-label="The captain" style="left: 11%; top: 59%;"><i></i></button>
 
-<button class="spot hs" type="button" data-show="false" aria-pressed="false" aria-label="The refreshments bar" style="left: 46%; top: 72%;"><i></i></button>
+<button class="spot hs" type="button" data-show="false" aria-pressed="false" aria-label="The refreshments bar" style="left: 30%; top: 82%;"><i></i></button>
 
-<button class="spot hs" type="button" data-show="false" aria-pressed="false" aria-label="Share it as it happens" style="left: 30%; top: 34%;"><i></i></button>
+<button class="spot hs" type="button" data-show="false" aria-pressed="false" aria-label="Share it as it happens" style="left: 76%; top: 50%;"><i></i></button>
 
-<button class="spot hs" type="button" data-show="false" aria-pressed="false" aria-label="The perfect ambiance" style="left: 64%; top: 12%;"><i></i></button>
+<button class="spot hs" type="button" data-show="false" aria-pressed="false" aria-label="The perfect ambiance" style="left: 13%; top: 10%;"><i></i></button>
 
 <div class="cabnav">
 <button class="icon-btn" type="button" aria-label="Look left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
@@ -1240,16 +1240,16 @@ class Component extends DCLogic {
     this.spaPrev = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ spa: (this.state.spa + 2) % 3 }); };
     this.spaNext = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ spa: (this.state.spa + 1) % 3 }); };
     // cabin explorer: three viewpoints along the rotating cabin video, each with its own points
-    this.cabStops = [0.05, 0.6, 1.15, 1.7, 2.25, 2.8, 3.35, 3.9];
+    this.cabStops = [0.05, 0.6, 1.15, 1.7, 2.25, 0.05, 3.35, 3.9];
     this.cabFeats = [
       { stop: 0, short: 'Lounge', kicker: 'Standard cabin', title: 'The lounge', body: 'Comfortably seats 8 passengers and a captain in a relaxed environment wrapped in 360 degree panoramic views.', x: 41, y: 57 },
       { stop: 1, short: 'Space Spa', kicker: 'Behind the gray door', title: 'The Space Spa', body: 'A luxurious restroom with the best view in our solar system.', link: '#spa', linkLabel: 'See inside the Space Spa', x: 55, y: 40 },
       { stop: 2, short: 'Flight readout', kicker: 'Overhead', title: 'Your flight, live', body: 'The readout above shows details about the flight as it happens: altitude, distance and where you are flying over.', x: 50, y: 7 },
-      { stop: 3, short: 'Plants', kicker: 'Living cabin', title: 'We bring Earth with us', body: 'Living plants and fragrant herbs fill the cabin with a little of the planet you are looking down on.', x: 12, y: 86 },
-      { stop: 4, short: 'Captain', kicker: 'At the helm', title: 'The captain', body: 'The captain sits behind the bar, next to the telescope.', x: 55, y: 49 },
-      { stop: 5, short: 'Refreshments bar', kicker: 'Refreshments', title: 'The refreshments bar', body: 'A refreshments bar and a world-class culinary program, on every flight.', x: 46, y: 72 },
-      { stop: 6, short: 'WiFi', kicker: 'Connected', title: 'Share it as it happens', body: 'WiFi for live streaming and posting on every flight, with information systems and customized playlists to create the mood.', x: 30, y: 34 },
-      { stop: 7, short: 'Ambiance', kicker: 'Light and sound', title: 'The perfect ambiance', body: 'Dynamic lighting changes throughout the flight to optimize the view, and high-end sound systems create the perfect mood.', x: 64, y: 12 }
+      { stop: 3, short: 'Plants', kicker: 'Living cabin', title: 'We bring Earth with us', body: 'Living plants and fragrant herbs fill the cabin with a little of the planet you are looking down on.', x: 80, y: 84 },
+      { stop: 4, short: 'Captain', kicker: 'At the helm', title: 'The captain', body: 'The captain sits behind the bar, next to the telescope.', x: 11, y: 59 },
+      { stop: 5, short: 'Refreshments bar', kicker: 'Refreshments', title: 'The refreshments bar', body: 'A refreshments bar and a world-class culinary program, on every flight.', x: 30, y: 82 },
+      { stop: 6, short: 'WiFi', kicker: 'Connected', title: 'Share it as it happens', body: 'WiFi for live streaming and posting on every flight, with information systems and customized playlists to create the mood.', x: 76, y: 50 },
+      { stop: 7, short: 'Ambiance', kicker: 'Light and sound', title: 'The perfect ambiance', body: 'Dynamic lighting changes throughout the flight to optimize the view, and high-end sound systems create the perfect mood.', x: 13, y: 10 }
     ];
     this.pickFeat = (i) => () => { const f = this.cabFeats[i]; this.setState({ cfeat: i }); if (f.stop !== this.state.cstop) this.cabGo(f.stop); };
     this.cabPrev = () => this.cabGo((this.state.cstop + this.cabStops.length - 1) % this.cabStops.length, true);
