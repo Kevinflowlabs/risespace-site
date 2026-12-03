@@ -468,6 +468,10 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 .detail>div[aria-live]{display:grid}.detail>div[aria-live]>.detail-item{grid-area:1/1;display:block!important;visibility:hidden}.detail>div[aria-live]>.detail-item[data-on="true"]{visibility:visible}
 .spot-list button[aria-pressed="true"]{background:#fff!important;color:#000!important;border-color:#fff!important}
 input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #000 inset!important;box-shadow:0 0 0 1000px #000 inset!important;-webkit-text-fill-color:#F7F3EB!important;caret-color:#F7F3EB;transition:background-color 9999s ease-in-out 0s}
+@media (max-width:860px){.cab .detail>div[aria-live]{min-height:0}.cab .spot-list{min-height:0;margin-top:14px;padding-top:16px}.explore .spot-list{margin-top:14px;padding-top:16px}.detail{padding-top:24px;padding-bottom:24px}}
+@media (max-width:860px){.tall{-webkit-mask-image:linear-gradient(90deg,#000 78%,rgba(0,0,0,.25) 100%);mask-image:linear-gradient(90deg,#000 78%,rgba(0,0,0,.25) 100%)}}
+@media (max-width:860px){.explore .craftbox{padding:20px 16px;min-height:0}.explore .capsule.glass{width:56%}.explore .detail{padding:18px 20px}.explore .detail-item h3{font-size:clamp(26px,7.5vw,32px)}.explore .detail-item p{margin-top:10px;font-size:15px;line-height:1.5}.explore .detail-item .go{margin-top:14px}.explore .spot-list{gap:6px;margin-top:14px;padding-top:14px}.explore .spot-list button{min-height:34px;padding:0 11px;font-size:12px}}
+@media (max-width:860px){.cab .detail{padding:18px 20px}.cab .detail-item h3{font-size:clamp(26px,7.5vw,32px)}.cab .detail-item p{margin-top:10px;font-size:15px;line-height:1.5}.cab .spot-list{gap:6px;margin-top:14px;padding-top:14px}.cab .spot-list button{min-height:34px;padding:0 11px;font-size:12px}}
 </style>
 <noscript><style>[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
@@ -898,7 +902,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <div class="field"><label for="sf-email">Email</label><input id="sf-email" type="email" autocomplete="email" required=""></div>
 <div class="field"><label for="sf-how">I'm interested in</label><select id="sf-how"><option>Spaceflight</option><option>Careers</option><option>Other</option></select></div>
 <div class="field full"><label for="sf-msg">Message <span class="lbl-opt">(optional)</span></label><textarea id="sf-msg" rows="3" placeholder="Anything you would like us to know"></textarea></div>
-<button class="btn nav-look" type="submit" style="justify-self:end;grid-column:1 / -1;margin-top:10px"><i></i>Join Our Mission</button>
+<button class="btn nav-look" type="submit" style="justify-self:center;grid-column:1 / -1;margin-top:10px"><i></i>Join Our Mission</button>
 </form>
 
 
@@ -918,8 +922,8 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <a href="../about/">About</a>
 <a href="../news/">News</a>
 </nav>
-<div class="social" aria-label="Rise on social media"><span class="mono">Follow the mission</span><a class="soc" href="https://www.youtube.com/@RiseSpaceInc" target="_blank" rel="noopener" aria-label="Rise on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.5v-7l6 3.5z"></path></svg></a></div>
-<div class="legal"><span>© Rise 2026</span><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../media-use/">Media use</a><span>Press: <a href="mailto:info@risespace.com">info@risespace.com</a></span></div>
+<div class="social" aria-label="Rise on social media"><span class="mono">Follow the mission</span><a class="soc" href="https://www.youtube.com/@RiseSpaceInc" target="_blank" rel="noopener" aria-label="Rise on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.5v-7l6 3.5z"></path></svg></a><a class="soc" href="https://www.facebook.com/RiseSpaceInc" target="_blank" rel="noopener" aria-label="Rise on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.8.4-1.2 1.2-1.2H17V2h-2.6C11.9 2 11 3.6 11 5.6V8H8.5v3.5H11V22h3v-10.5h2.7L17.2 8z"></path></svg></a></div>
+<div class="legal"><span>© Rise 2026</span><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../media-use/">Media use</a><a href="../media-kit/">Media Kit</a><a href="mailto:info@risespace.com">info@risespace.com</a></div>
 </footer>
 
 </div>
@@ -1167,7 +1171,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <div class="field"><label for="sf-email">Email</label><input id="sf-email" type="email" autocomplete="email" required=""></div>
 <div class="field"><label for="sf-how">I'm interested in</label><select id="sf-how"><option>Spaceflight</option><option>Careers</option><option>Other</option></select></div>
 <div class="field full"><label for="sf-msg">Message <span class="lbl-opt">(optional)</span></label><textarea id="sf-msg" rows="3" placeholder="Anything you would like us to know"></textarea></div>
-<button class="btn nav-look" type="submit" style="justify-self:end;grid-column:1 / -1;margin-top:10px"><i></i>Join Our Mission</button>
+<button class="btn nav-look" type="submit" style="justify-self:center;grid-column:1 / -1;margin-top:10px"><i></i>Join Our Mission</button>
 </form>
 </sc-if>
 <sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}">
@@ -1189,8 +1193,8 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <a href="../about/">About</a>
 <a href="../news/">News</a>
 </nav>
-<div class="social" aria-label="Rise on social media"><span class="mono">Follow the mission</span><a class="soc" href="https://www.youtube.com/@RiseSpaceInc" target="_blank" rel="noopener" aria-label="Rise on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.5v-7l6 3.5z"></path></svg></a></div>
-<div class="legal"><span>© Rise 2026</span><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../media-use/">Media use</a><span>Press: <a href="mailto:info@risespace.com">info@risespace.com</a></span></div>
+<div class="social" aria-label="Rise on social media"><span class="mono">Follow the mission</span><a class="soc" href="https://www.youtube.com/@RiseSpaceInc" target="_blank" rel="noopener" aria-label="Rise on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.5v-7l6 3.5z"></path></svg></a><a class="soc" href="https://www.facebook.com/RiseSpaceInc" target="_blank" rel="noopener" aria-label="Rise on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.8.4-1.2 1.2-1.2H17V2h-2.6C11.9 2 11 3.6 11 5.6V8H8.5v3.5H11V22h3v-10.5h2.7L17.2 8z"></path></svg></a></div>
+<div class="legal"><span>© Rise 2026</span><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../media-use/">Media use</a><a href="../media-kit/">Media Kit</a><a href="mailto:info@risespace.com">info@risespace.com</a></div>
 </footer>
 
 </div>
