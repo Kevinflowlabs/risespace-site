@@ -959,7 +959,8 @@ mountArtboard('tpl', 'app', Component);
     e.preventDefault();
     e.stopImmediatePropagation();
     var data = {};
-    new FormData(f).forEach(function (v, k) { data[k] = v; });
+    f.querySelectorAll('input,select,textarea').forEach(function (el) { var k = el.name || el.id; if (k && el.type !== 'submit' && el.type !== 'button') data[k] = el.value; });
+    var em = f.querySelector('input[type="email"]'); data.email = em ? em.value.trim() : '';
     data.source = location.pathname;
     var btn = f.querySelector('button[type="submit"]');
     if (btn) { btn.disabled = true; }
