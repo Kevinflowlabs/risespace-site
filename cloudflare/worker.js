@@ -25,6 +25,30 @@ export default {
       await env.CONTACTS.put(key, JSON.stringify(rec));
       return json({ ok: true });
     }
+    // Video seeking needs partial downloads (Range). Static assets ignore Range, so serve it here.
+    if (request.method === 'GET' && url.pathname.endsWith('.mp4') && request.headers.has('range')) {
+      const full = await env.ASSETS.fetch(new Request(new URL(url.pathname, request.url)));
+      if (!full.ok) return full;
+      const buf = await full.arrayBuffer();
+      const size = buf.byteLength;
+      const m = /bytes=(\d*)-(\d*)/.exec(request.headers.get('range')) || [];
+      let start, end;
+      if (m[1] === '' && m[2] !== '') { start = Math.max(0, size - parseInt(m[2], 10)); end = size - 1; }
+      else { start = parseInt(m[1] || '0', 10); end = m[2] === '' || m[2] === undefined ? size - 1 : Math.min(parseInt(m[2], 10), size - 1); }
+      if (isNaN(start) || isNaN(end) || start > end || start >= size) {
+        return new Response(null, { status: 416, headers: { 'content-range': `bytes */${size}` } });
+      }
+      return new Response(buf.slice(start, end + 1), {
+        status: 206,
+        headers: {
+          'content-type': 'video/mp4',
+          'content-range': `bytes ${start}-${end}/${size}`,
+          'content-length': String(end - start + 1),
+          'accept-ranges': 'bytes',
+          'cache-control': 'public, max-age=3600',
+        },
+      });
+    }
     return env.ASSETS.fetch(request);
   },
 };
