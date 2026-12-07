@@ -256,6 +256,9 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 .btn[type="submit"]{background:transparent!important;color:var(--bone)!important;border:1px solid rgba(247,204,46,.6)!important;border-radius:999px!important}.btn[type="submit"]:hover{background:#fff!important;color:#000!important;border-color:#fff!important}a.btn:not([href^="#"]){background:var(--gold)!important;border-color:var(--gold)!important;color:#000!important}.btn.nav-look[href^="#"]:hover,.btn.nav-look[href^="#"]:focus-visible,#cab-next:hover,#cab-prev:hover,.icon-btn:hover,.icon-btn:focus-visible,.tab:hover,.tab[aria-pressed="true"],.chipbtn:hover,.chipbtn[aria-pressed="true"]{background:#fff!important;color:#000!important;border-color:#fff!important}.statement .demo-play:hover::after{background-color:#fff;border-color:#fff}.statement .demo-play:hover::before{border-left-color:#000}
 input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #000 inset!important;box-shadow:0 0 0 1000px #000 inset!important;-webkit-text-fill-color:#F7F3EB!important;caret-color:#F7F3EB;transition:background-color 9999s ease-in-out 0s}
 </style>
+<meta property="og:image" content="https://risespace.com/assets/home3-hero-60-poster.jpg">
+<meta name="twitter:image" content="https://risespace.com/assets/home3-hero-60-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -730,5 +733,34 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
   [300, 1000, 2500].forEach(function (t) { setTimeout(run, t); });
 })();
 </script>
+<script>
+(function () {
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || !f.querySelector || !f.querySelector('input[type="email"]')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var data = {};
+    new FormData(f).forEach(function (v, k) { data[k] = v; });
+    data.source = location.pathname;
+    var btn = f.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = true; }
+    fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var msg = document.createElement('p');
+        msg.className = 'contact-ok';
+        msg.setAttribute('role', 'status');
+        msg.style.cssText = 'margin:0;color:var(--bone);font-size:16px;line-height:1.6';
+        msg.textContent = j && j.ok ? 'Thanks. We have your details and will be in touch.' : 'Sorry, something went wrong. Please try again.';
+        f.replaceWith(msg);
+      })
+      .catch(function () {
+        if (btn) { btn.disabled = false; }
+      });
+  }, true);
+})();
+</script>
+
 </body>
 </html>

@@ -14,14 +14,14 @@
 <meta property="og:url" content="https://risespace.com/spaceship/">
 <meta property="og:title" content="Rise Space | Travel to the Edge of Space">
 <meta property="og:description" content="Experience the Overview Effect on a six-hour human spaceflight aboard our spaceship, gently lifted by a giant Space Balloon to space, with breathtaking panoramic views of Earth below.">
-<meta property="og:image" content="https://risespace.com/assets/og/og-spaceship.jpg">
+<meta property="og:image" content="https://risespace.com/assets/home3-hero-60-poster.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Rise spaceship capsule in its hangar">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rise Space | Travel to the Edge of Space">
 <meta name="twitter:description" content="Experience the Overview Effect on a six-hour human spaceflight aboard our spaceship, gently lifted by a giant Space Balloon to space, with breathtaking panoramic views of Earth below.">
-<meta name="twitter:image" content="https://risespace.com/assets/og/og-spaceship.jpg">
+<meta name="twitter:image" content="https://risespace.com/assets/home3-hero-60-poster.jpg">
 <meta name="twitter:image:alt" content="The Rise spaceship capsule in its hangar">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32.png">
@@ -1571,5 +1571,34 @@ mountArtboard('tpl', 'app', Component);
 })();
 </script>
 <script>(function(){function upd(t){var b=t.nextElementSibling;if(!b||!b.classList.contains("tall-bar"))return;var th=b.querySelector("i");var max=t.scrollWidth-t.clientWidth;if(max<=0){th.style.width="100%";th.style.left="0";return;}var w=b.clientWidth;var tw=Math.max(40,w*t.clientWidth/t.scrollWidth);th.style.width=tw+"px";th.style.left=((w-tw)*(t.scrollLeft/max))+"px";}function all(){document.querySelectorAll(".tall").forEach(upd);}document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("tall"))upd(e.target);},true);var drag=null;function seek(b,x){var t=b.previousElementSibling;if(!t||!t.classList.contains("tall"))return;var r=b.getBoundingClientRect();var th=b.querySelector("i");var tw=th.offsetWidth;var p=Math.min(1,Math.max(0,(x-r.left-tw/2)/Math.max(1,r.width-tw)));t.scrollLeft=p*(t.scrollWidth-t.clientWidth);}document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest(".tall-bar");if(!b)return;drag=b;b.setPointerCapture&&b.setPointerCapture(e.pointerId);seek(b,e.clientX);});document.addEventListener("pointermove",function(e){if(drag)seek(drag,e.clientX);});document.addEventListener("pointerup",function(){drag=null;});window.addEventListener("load",all);setTimeout(all,600);setTimeout(all,1800);window.addEventListener("resize",all);})();</script>
+<script>
+(function () {
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || !f.querySelector || !f.querySelector('input[type="email"]')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var data = {};
+    new FormData(f).forEach(function (v, k) { data[k] = v; });
+    data.source = location.pathname;
+    var btn = f.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = true; }
+    fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var msg = document.createElement('p');
+        msg.className = 'contact-ok';
+        msg.setAttribute('role', 'status');
+        msg.style.cssText = 'margin:0;color:var(--bone);font-size:16px;line-height:1.6';
+        msg.textContent = j && j.ok ? 'Thanks. We have your details and will be in touch.' : 'Sorry, something went wrong. Please try again.';
+        f.replaceWith(msg);
+      })
+      .catch(function () {
+        if (btn) { btn.disabled = false; }
+      });
+  }, true);
+})();
+</script>
+
 </body>
 </html>

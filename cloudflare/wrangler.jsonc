@@ -1,0 +1,9 @@
+{
+  "name": "risespace-staging",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "." },
+  "kv_namespaces": [
+    { "binding": "CONTACTS", "id": "fa80513ea7e74374af521e44a30027ea" }
+  ]
+}
