@@ -1,5 +1,7 @@
-// Staging endpoint: stores contact-form submissions in KV. Email sending is switched on at go-live.
+// Contact endpoint: stores each submission in KV and emails it to info@risespace.com (Cloudflare Email Service).
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TO_ADDRESS = 'info@risespace.com';
+const FROM_ADDRESS = 'Rise Space Website <noreply@risespace.com>';
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -23,6 +25,27 @@ export default {
       };
       const key = `contact:${rec.at}:${crypto.randomUUID()}`;
       await env.CONTACTS.put(key, JSON.stringify(rec));
+      // The submission is already saved, so a mail failure must not fail the form.
+      if (env.EMAIL) {
+        try {
+          await env.EMAIL.send({
+            to: TO_ADDRESS,
+            from: FROM_ADDRESS,
+            subject: `Website inquiry: ${rec.interest || rec.source || 'contact form'}`,
+            text: [
+              `Name: ${rec.name || '-'}`,
+              `Email: ${rec.email}`,
+              `Interest: ${rec.interest || '-'}`,
+              `Source page: ${rec.source || '-'}`,
+              `Time: ${rec.at}`,
+              '',
+              rec.message || '(no message)',
+            ].join('\n'),
+          });
+        } catch (err) {
+          console.error('contact email failed', err && err.message);
+        }
+      }
       return json({ ok: true });
     }
     // Video seeking needs partial downloads (Range). Static assets ignore Range, so serve it here.

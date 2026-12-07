@@ -6,5 +6,8 @@
   "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/*.mp4", "/assets/*.mp4"] },
   "kv_namespaces": [
     { "binding": "CONTACTS", "id": "3dd9efa8ae77470a9e93603b96535aef" }
+  ],
+  "send_email": [
+    { "name": "EMAIL" }
   ]
 }
