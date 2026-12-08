@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the staging site into dist/: site files (no .git), staging-size flight video, Worker entry and config.
+# Builds the staging site into dist/: site files (no .git), Worker entry and config. Flight video is served from R2.
 set -e
 rm -rf dist
 mkdir dist
