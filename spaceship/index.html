@@ -1600,6 +1600,30 @@ mountArtboard('tpl', 'app', Component);
   }, true);
 })();
 </script>
+<script>
+/* iPhone Safari keeps scrub videos at metadata-only until asked for data: nudge them when on screen, keeping the current frame */
+(function () {
+  var tries = new WeakMap(), last = new WeakMap();
+  function nudge() {
+    document.querySelectorAll('video[data-cabv],video[data-scrub]').forEach(function (v) {
+      var r = v.getBoundingClientRect();
+      var n = tries.get(v) || 0;
+      if (v.readyState >= 2 || n >= 4 || !(r.top < window.innerHeight && r.bottom > 0)) return;
+      if (Date.now() - (last.get(v) || 0) < 1500) return;
+      tries.set(v, n + 1); last.set(v, Date.now());
+      var t = v.currentTime || 0;
+      try { v.load(); } catch (e) {}
+      v.addEventListener('loadeddata', function restore() {
+        v.removeEventListener('loadeddata', restore);
+        try { v.currentTime = t; } catch (e) {}
+      });
+    });
+  }
+  window.addEventListener('scroll', nudge, { passive: true });
+  window.addEventListener('touchend', nudge, { passive: true });
+  nudge();
+})();
+</script>
 
 </body>
 </html>
