@@ -1851,12 +1851,18 @@ mountArtboard('tpl', 'app', Component);
     };
     var kick = function () { if (!ticking) { ticking = true; requestAnimationFrame(render); } };
   
+    /* iPhone Safari keeps a video at metadata-only until something asks for data: nudge it when the section is on screen */
+    var nudges = 0, lastNudge = 0;
     var onScroll = function () {
       var rect = section.getBoundingClientRect();
       var span = section.offsetHeight - window.innerHeight;
       var p = clamp(-rect.top / span);
       bar.style.setProperty('--p', p.toFixed(4));
       target = T0 + clamp(p / B) * (T1 - T0);
+      if (video.readyState < 2 && nudges < 5 && rect.top < window.innerHeight && rect.bottom > 0 && Date.now() - lastNudge > 1500) {
+        nudges++; lastNudge = Date.now();
+        try { video.load(); } catch (e) {}
+      }
       kick();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
