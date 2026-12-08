@@ -20,8 +20,8 @@ export default {
         source: clip(body.source, 200),
         email,
         interest: clip(body.interest || body['hm-how'] || body['sf-how'] || body['sv-how'], 100),
-        name: clip(body.name, 200),
-        message: clip(body.message || body.idea || body['hm-msg'] || body['sf-msg'], 2000),
+        name: clip(body.name || body['sv-name'], 200),
+        message: clip(body.message || body.idea || body['hm-msg'] || body['sf-msg'] || body['sv-msg'], 2000),
       };
       const key = `contact:${rec.at}:${crypto.randomUUID()}`;
       await env.CONTACTS.put(key, JSON.stringify(rec));
