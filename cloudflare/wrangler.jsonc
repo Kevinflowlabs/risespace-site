@@ -3,7 +3,7 @@
   "account_id": "96d9da67ae449c95ef7a6d97763c77a1",
   "main": "worker.js",
   "compatibility_date": "2026-01-01",
-  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/*.mp4", "/assets/*.mp4"] },
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/*.mp4", "/assets/*.mp4", "/news", "/news/*"] },
   "kv_namespaces": [
     { "binding": "CONTACTS", "id": "3dd9efa8ae77470a9e93603b96535aef" }
   ],
