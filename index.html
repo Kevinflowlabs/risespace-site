@@ -1166,6 +1166,11 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 /* Header videos play three times, then stay on their final frame. */
 window.__riseCapLoop = function (v) {
   if (v.__capped) return; v.__capped = true; v.__plays = 1;
+  /* fade the hero in from black slowly; a fallback reveals it if playback is slow to start */
+  v.style.opacity = "0"; v.style.transition = "opacity 2.4s ease-in";
+  var reveal = function () { v.style.opacity = "1"; };
+  v.addEventListener("playing", reveal, { once: true });
+  setTimeout(reveal, 3500);
   var L = document.createElement('video');
   L.muted = true; L.setAttribute('muted', ''); L.playsInline = true; L.setAttribute('playsinline', ''); L.setAttribute('loop', ''); L.preload = 'auto';
   L.src = 'assets/home3-hero-bob.mp4';
