@@ -701,6 +701,9 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 #ascent .tag{top:auto!important;bottom:clamp(22px,4vh,40px)!important}
 /* Cabin module: no zoom on the clips, so the picture stays still; fade between clips only */
 .cab-shot,.cab-shot[data-on="true"]{transform:none!important;transition:opacity 1s ease!important}
+/* Hero: after the clip has played through, the last frame hovers with a gentle bob */
+@keyframes heroBob{0%,100%{transform:translateY(0) scale(1.03)}50%{transform:translateY(-10px) scale(1.03)}}
+.hero video.is-held{animation:heroBob 7s ease-in-out infinite!important;transform:none}
 /* Menu: current page item in bold */
 .sheet a:not(.nav-cta){position:relative;width:fit-content;padding-bottom:8px}.sheet a:not(.nav-cta):after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,.8,.2,1)}.sheet a:not(.nav-cta):hover:after{transform:scaleX(1)}.sheet a[aria-current="page"]:not(.nav-cta){padding-left:28px}.sheet a[aria-current="page"]:not(.nav-cta):before{content:"";position:absolute;left:4px;top:calc(50% - 4px);width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}.sheet a[aria-current="page"]{font-weight:600!important}
 /* Opening space: full demonstration flight beside the statement */
@@ -1156,33 +1159,22 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <script src="assets/vendor/react.production.min.js"></script>
 <script src="assets/vendor/react-dom.production.min.js"></script>
 <script>
-/* Header videos play through, then the floating balloon clip takes over with a short dissolve. */
+/* Header videos play three times, then stay on their final frame. */
 window.__riseCapLoop = function (v) {
   if (v.__capped) return; v.__capped = true; v.__plays = 1;
-  var max = +v.getAttribute('data-hero-loop') || 3;
   var L = document.createElement('video');
   L.muted = true; L.setAttribute('muted', ''); L.playsInline = true; L.setAttribute('playsinline', ''); L.setAttribute('loop', ''); L.preload = 'auto';
   L.src = 'assets/home3-hero-bob.mp4';
-  L.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate(-1px,-3.5px) scale(1,1.0025);opacity:0;pointer-events:none;transition:opacity 1.2s ease-in-out';
+  L.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity 2.5s ease-in-out';
   v.parentNode.insertBefore(L, v.nextSibling);
-  var primed = false;
-  /* start the balloon clip a fraction before the end so it is already moving when the dissolve begins */
-  v.addEventListener('timeupdate', function () {
-    if (v.__plays !== max || primed || !v.duration) return;
-    if (v.duration - v.currentTime <= 0.8) {
-      primed = true;
-      try { L.currentTime = 0; } catch (e) {}
-      var q0 = L.play(); if (q0 && q0.catch) q0.catch(function () {});
-    }
-  });
   v.addEventListener('ended', function () {
     v.__plays += 1;
-    if (v.__plays <= max) { primed = false; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); return; }
+    if (v.__plays <= (+v.getAttribute('data-hero-loop') || 3)) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); return; }
     v.__done = true;
     v.removeAttribute('poster');
     v.pause();
     L.style.opacity = '1';
-    if (L.paused) { var q = L.play(); if (q && q.catch) q.catch(function () {}); }
+    var q = L.play(); if (q && q.catch) q.catch(function () {});
   });
 };
 </script>
@@ -1993,6 +1985,88 @@ mountArtboard('tpl', 'app', Component);
         if (btn) { btn.disabled = false; }
       });
   }, true);
+})();
+</script>
+<script>
+/* Homepage only: on the way down the page stops at each section (and at the end of each tall one).
+   Pinned sections (altitude, cabin) keep their own scroll. Scrolling up is always free. */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var stops = [], pinned = [], busy = false, target = null, busyTimer = 0, rebuildTimer = 0;
+  var y0 = function () { return window.pageYOffset || document.documentElement.scrollTop || 0; };
+
+  function build() {
+    var vh = window.innerHeight;
+    stops = []; pinned = [];
+    Array.prototype.forEach.call(document.querySelectorAll('section'), function (s) {
+      if (!s.offsetHeight || (s.parentElement && s.parentElement.closest('section')) || s.closest('header,footer,.sheet')) return;
+      var top = s.getBoundingClientRect().top + y0();
+      var h = s.offsetHeight, end = top + h - vh;
+      var isPinned = Array.prototype.some.call(s.querySelectorAll('*'), function (el) { return getComputedStyle(el).position === 'sticky'; });
+      stops.push(top);
+      if (h > vh * 1.05 && end > top + 2) { stops.push(end); if (isPinned) pinned.push([top, end]); }
+    });
+    stops.sort(function (a, b) { return a - b; });
+  }
+  var inPinned = function (y) {
+    for (var i = 0; i < pinned.length; i++) if (y >= pinned[i][0] - 1 && y < pinned[i][1] - 1) return true;
+    return false;
+  };
+  var nextStop = function (y) {
+    for (var i = 0; i < stops.length; i++) if (stops[i] > y + 4) return stops[i];
+    return null;
+  };
+  var go = function (t) {
+    busy = true; target = t;
+    clearTimeout(busyTimer); busyTimer = setTimeout(function () { busy = false; target = null; }, 1500);
+    window.scrollTo({ top: t, behavior: 'smooth' });
+  };
+
+  window.addEventListener('scroll', function () {
+    if (busy && target !== null && Math.abs(y0() - target) < 3) { busy = false; target = null; }
+  }, { passive: true });
+
+  /* mouse wheel / trackpad: one downward gesture moves to the next stop */
+  window.addEventListener('wheel', function (e) {
+    if (e.defaultPrevented || e.deltaY <= 0) return;
+    if (busy) { e.preventDefault(); return; }
+    var y = y0();
+    if (inPinned(y)) return;
+    var t = nextStop(y);
+    if (t == null) return;
+    e.preventDefault();
+    go(t);
+  }, { passive: false });
+
+  /* touch: a swipe up (page moves down) settles on the nearest stop after where the swipe started */
+  var tStart = null;
+  window.addEventListener('touchstart', function (e) { tStart = { y: e.touches[0].clientY, s: y0() }; }, { passive: true });
+  window.addEventListener('touchend', function (e) {
+    if (!tStart) return;
+    var st = tStart; tStart = null;
+    if (busy || !e.changedTouches || !e.changedTouches.length) return;
+    if (st.y - e.changedTouches[0].clientY < 40 || inPinned(st.s)) return;
+    if (nextStop(st.s) == null) return;
+    var last = -1, quiet = 0, n = 0;
+    var settle = setInterval(function () {
+      n++;
+      var y = y0();
+      if (y === last) quiet++; else quiet = 0;
+      last = y;
+      if (quiet >= 4 || n > 60) {
+        clearInterval(settle);
+        var best = null;
+        stops.forEach(function (s) { if (s > st.s + 4 && (best === null || Math.abs(s - y) < Math.abs(best - y))) best = s; });
+        if (best !== null && Math.abs(best - y0()) > 3) go(best);
+      }
+    }, 60);
+  }, { passive: true });
+
+  var rebuild = function () { clearTimeout(rebuildTimer); rebuildTimer = setTimeout(build, 250); };
+  window.addEventListener('resize', rebuild);
+  window.addEventListener('load', rebuild);
+  setTimeout(build, 1500);
+  build();
 })();
 </script>
 

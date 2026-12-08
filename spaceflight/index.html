@@ -468,6 +468,19 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 .ph-media .tag:before{display:none!important}
 input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #000 inset!important;box-shadow:0 0 0 1000px #000 inset!important;-webkit-text-fill-color:#F7F3EB!important;caret-color:#F7F3EB;transition:background-color 9999s ease-in-out 0s}
 @media (max-width:860px){.fp-full .ph-text{left:var(--gut)!important;right:var(--gut)!important;max-width:none!important;width:auto!important}.fp-full .ph-ctrl button{flex:none!important;width:48px!important;height:48px!important;min-width:48px!important;border-radius:50%!important}}
+/* Flight path, phones: the prev/next arrows sit centred in the bell of the chart; the play/pause tour sits under the copy */
+@media (max-width:860px){
+  .fp-full .ph-ctrl{display:contents!important}
+  .fp-full .ph-text{z-index:6!important}
+  .fp-full .ph-ctrl .icon-btn{position:absolute!important;margin:0!important;top:calc(100svh - var(--base) - 84px - 0.45*clamp(150px,24vh,230px) - 24px - var(--top))!important}
+  .fp-full .ph-ctrl .icon-btn:first-child{left:calc(50% - 54px)!important}
+  .fp-full .ph-ctrl .icon-btn:nth-child(2){left:calc(50% + 6px)!important}
+  .fp-full .ph-ctrl .tour{order:3;margin:22px 0 0!important;align-self:flex-start;width:auto!important;height:auto!important;min-width:0!important;border-radius:0!important}
+  .fp-full .ph-copy{display:contents!important}
+  .fp-full .ph-copy .ph-item[data-on="true"]{display:contents!important;animation:none!important}
+  .fp-full .ph-copy .ph-item[data-on="true"] h3{order:1;margin:26px 0 0;animation:rise .8s cubic-bezier(.16,.8,.2,1) both}
+  .fp-full .ph-copy .ph-item[data-on="true"] p{order:2;animation:rise .8s cubic-bezier(.16,.8,.2,1) both}
+}
 </style>
 <noscript><style>[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}}
 </style></noscript>
