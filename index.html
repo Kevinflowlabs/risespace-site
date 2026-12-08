@@ -734,9 +734,13 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 
 @media (max-width:760px){.banner.flight .tag.br,.banner .tag.br{left:auto!important;right:var(--gut)!important;top:74px!important;bottom:auto!important;max-width:none!important;justify-content:flex-end;text-align:right;white-space:nowrap;font-size:9px;letter-spacing:.16em;line-height:1.4}}
 @media (max-width:860px){#modules .cab-ref{transition:none!important;left:auto!important;right:var(--gut)!important;top:74px!important;text-align:right;white-space:nowrap;display:flex;justify-content:flex-end;align-items:center;gap:10px}}
-#updates{display:none!important}
+
 </style>
 <noscript><style>[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+<script>
+/* Updates section: stays hidden until 6am PST on 9 Dec 2026 (14:00 UTC), then shows on its own */
+(function(){ if (Date.now() >= Date.UTC(2026,11,9,14,0,0)) return; var s=document.createElement("style"); s.textContent="#updates{display:none!important}"; document.head.appendChild(s); })();
+</script>
 </head>
 <body>
 <div id="app">
@@ -916,8 +920,8 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <div><h2>Updates on our missions</h2></div>
 </div>
 <div class="news">
-<a class="story" href="news/update-flight/" aria-label="Read: successful demonstration flight of the fully operational spaceship"><div class="img"><img src="assets/flt2-view.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"></div><div class="t"><span class="mono">2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Read the post</span></div></a>
-<a class="story" href="news/update-space-perspective/"><div class="img"><img src="assets/neptune-voyager-deck.jpg" alt="A Space Balloon above Florida" loading="lazy"></div><div class="t"><span class="mono">Announcement</span><h3>Rise acquires Space Perspective</h3><span class="more">Read the post</span></div></a>
+<a class="story" href="news/update-space-perspective/"><div class="img"><img src="assets/press-release-cradle.jpg" alt="Spaceship Neptune in its launch cradle on the launch vessel deck" loading="lazy"></div><div class="t"><span class="mono">Dec 2026 · Announcement</span><h3>Rise acquires Space Perspective</h3><span class="more">Read the post</span></div></a>
+<a class="story" href="news/update-flight/" aria-label="Read: successful demonstration flight of the fully operational spaceship"><div class="img"><img src="assets/flt2-view.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"></div><div class="t"><span class="mono">Sep 2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Read the post</span></div></a>
 </div>
 </section>
 
@@ -1111,8 +1115,8 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <div><h2>Updates on our missions</h2></div>
 </div>
 <div class="news">
-<a class="story" href="news/update-flight/" aria-label="Read: successful demonstration flight of the fully operational spaceship"><div class="img"><img src="assets/flt2-view.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"></div><div class="t"><span class="mono">2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Read the post</span></div></a>
-<a class="story" href="news/update-space-perspective/"><div class="img"><img src="assets/neptune-voyager-deck.jpg" alt="A Space Balloon above Florida" loading="lazy"></div><div class="t"><span class="mono">Announcement</span><h3>Rise acquires Space Perspective</h3><span class="more">Read the post</span></div></a>
+<a class="story" href="news/update-space-perspective/"><div class="img"><img src="assets/press-release-cradle.jpg" alt="Spaceship Neptune in its launch cradle on the launch vessel deck" loading="lazy"></div><div class="t"><span class="mono">Dec 2026 · Announcement</span><h3>Rise acquires Space Perspective</h3><span class="more">Read the post</span></div></a>
+<a class="story" href="news/update-flight/" aria-label="Read: successful demonstration flight of the fully operational spaceship"><div class="img"><img src="assets/flt2-view.jpg" alt="The Rise spaceship climbing toward space during its demonstration flight" loading="lazy"></div><div class="t"><span class="mono">Sep 2024 · Flight</span><h3>Successful demonstration flight of the fully operational spaceship</h3><span class="more">Read the post</span></div></a>
 </div>
 </section>
 

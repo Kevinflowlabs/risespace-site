@@ -9,6 +9,10 @@ const json = (body, status = 200) =>
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // News is embargoed until 6am PST on 9 Dec 2026 (14:00 UTC). Before that the section does not exist.
+    if ((url.pathname === "/news" || url.pathname.startsWith("/news/")) && Date.now() < Date.UTC(2026, 11, 9, 14, 0, 0)) {
+      return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+    }
     if (url.pathname === '/api/contact') {
       if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
       let body;
