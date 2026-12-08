@@ -701,9 +701,6 @@ h1 + p,h1 + .lede{margin-left:6px!important}
 #ascent .tag{top:auto!important;bottom:clamp(22px,4vh,40px)!important}
 /* Cabin module: no zoom on the clips, so the picture stays still; fade between clips only */
 .cab-shot,.cab-shot[data-on="true"]{transform:none!important;transition:opacity 1s ease!important}
-/* Hero: after the clip has played through, the last frame hovers with a gentle bob */
-@keyframes heroBob{0%,100%{transform:translateY(0) scale(1.03)}50%{transform:translateY(-10px) scale(1.03)}}
-.hero video.is-held{animation:heroBob 7s ease-in-out infinite!important;transform:none}
 /* Menu: current page item in bold */
 .sheet a:not(.nav-cta){position:relative;width:fit-content;padding-bottom:8px}.sheet a:not(.nav-cta):after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,.8,.2,1)}.sheet a:not(.nav-cta):hover:after{transform:scaleX(1)}.sheet a[aria-current="page"]:not(.nav-cta){padding-left:28px}.sheet a[aria-current="page"]:not(.nav-cta):before{content:"";position:absolute;left:4px;top:calc(50% - 4px);width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}.sheet a[aria-current="page"]{font-weight:600!important}
 /* Opening space: full demonstration flight beside the statement */
@@ -1159,22 +1156,33 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <script src="assets/vendor/react.production.min.js"></script>
 <script src="assets/vendor/react-dom.production.min.js"></script>
 <script>
-/* Header videos play three times, then stay on their final frame. */
+/* Header videos play through, then the floating balloon clip takes over with a short dissolve. */
 window.__riseCapLoop = function (v) {
   if (v.__capped) return; v.__capped = true; v.__plays = 1;
+  var max = +v.getAttribute('data-hero-loop') || 3;
   var L = document.createElement('video');
   L.muted = true; L.setAttribute('muted', ''); L.playsInline = true; L.setAttribute('playsinline', ''); L.setAttribute('loop', ''); L.preload = 'auto';
   L.src = 'assets/home3-hero-bob.mp4';
-  L.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity 2.5s ease-in-out';
+  L.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translate(-1px,-3.5px) scale(1,1.0025);opacity:0;pointer-events:none;transition:opacity 1.2s ease-in-out';
   v.parentNode.insertBefore(L, v.nextSibling);
+  var primed = false;
+  /* start the balloon clip a fraction before the end so it is already moving when the dissolve begins */
+  v.addEventListener('timeupdate', function () {
+    if (v.__plays !== max || primed || !v.duration) return;
+    if (v.duration - v.currentTime <= 0.8) {
+      primed = true;
+      try { L.currentTime = 0; } catch (e) {}
+      var q0 = L.play(); if (q0 && q0.catch) q0.catch(function () {});
+    }
+  });
   v.addEventListener('ended', function () {
     v.__plays += 1;
-    if (v.__plays <= (+v.getAttribute('data-hero-loop') || 3)) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); return; }
+    if (v.__plays <= max) { primed = false; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); return; }
     v.__done = true;
     v.removeAttribute('poster');
     v.pause();
     L.style.opacity = '1';
-    var q = L.play(); if (q && q.catch) q.catch(function () {});
+    if (L.paused) { var q = L.play(); if (q && q.catch) q.catch(function () {}); }
   });
 };
 </script>
