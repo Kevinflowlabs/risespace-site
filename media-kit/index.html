@@ -469,6 +469,10 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <meta property="og:image" content="https://risespace.com/assets/home3-hero-60-poster.jpg">
 <meta name="twitter:image" content="https://risespace.com/assets/home3-hero-60-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+/* News link in the menu appears at 6am PST on 9 Dec 2026 (14:00 UTC) */
+(function(){ if (Date.now() >= Date.UTC(2026,11,9,14,0,0)) return; var s=document.createElement("style"); s.textContent=".news-nav{display:none!important}"; document.head.appendChild(s); })();
+</script>
 </head>
 <body>
 <div id="app">
@@ -481,7 +485,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <a class="nav-link" href="../spaceship/">Spaceship</a>
 <a class="nav-link" href="../space-venue/">Space Venue</a>
 <a class="nav-link" href="../space-programs/">Space Programs</a>
-<a class="nav-link" href="../about/">About</a>
+<a class="nav-link" href="../about/">About</a><a class="nav-link news-nav" href="../news/" aria-current="false">News</a>
 
 </nav>
 <a class="nav-cta" href="../#reserve"><i></i>Join Our Mission</a>
@@ -493,7 +497,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <a href="../spaceship/">Spaceship</a>
 <a href="../space-venue/">Space Venue</a>
 <a href="../space-programs/">Space Programs</a>
-<a href="../about/">About</a>
+<a href="../about/">About</a><a class="news-nav" href="../news/">News</a>
 
 <a class="nav-cta" href="../#reserve"><i></i>Join Our Mission</a>
 </div>
@@ -548,7 +552,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 <a href="../spaceship/">Spaceship</a>
 <a href="../space-venue/">Space Venue</a>
 <a href="../space-programs/">Space Programs</a>
-<a href="../about/">About</a>
+<a href="../about/">About</a><a class="news-nav" href="../news/">News</a>
 
 </nav>
 <div class="social" aria-label="Rise on social media"><span class="mono">Follow the mission</span><a class="soc" href="https://www.youtube.com/@RiseSpaceInc" target="_blank" rel="noopener" aria-label="Rise on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.5v-7l6 3.5z"></path></svg></a><a class="soc" href="https://www.facebook.com/RiseSpaceInc" target="_blank" rel="noopener" aria-label="Rise on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.8.4-1.2 1.2-1.2H17V2h-2.6C11.9 2 11 3.6 11 5.6V8H8.5v3.5H11V22h3v-10.5h2.7L17.2 8z"></path></svg></a></div>
