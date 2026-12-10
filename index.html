@@ -539,7 +539,7 @@ em{font-style:normal}
 .nav-link:after{background:var(--gold)!important}
 /* ---- Ascent (from the alternate homepage), scoped to #ascent; media queries preserved ---- */
 #ascent{--white:#F7F3EB;--grey:#D2CFC8;--line:rgba(247,243,235,.13);--bone:#F7F3EB;--mute:#999792;position:relative;font-family:var(--sans)}
-#ascent{position:relative;height:820vh;margin-top:0}
+#ascent{position:relative;height:670vh;margin-top:0}
 #ascent .flight-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
 #ascent .fp-media{position:absolute;inset:0;z-index:0;background:#000}
 #ascent .fp-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.13);transform-origin:0% 100%}
@@ -1827,7 +1827,7 @@ mountArtboard('tpl', 'app', Component);
     var telKm = document.getElementById('tel-km');
     var telTemp = document.getElementById('tel-temp');
     var telAir = document.getElementById('tel-air');
-    var T0 = 0.4, T1 = 23.2, A = 0, B = 0.94;   /* footage seconds and scroll span, from the earlier build */
+    var T0 = 0.4, T1 = 23.2, A = 0, B = 1;   /* footage seconds and scroll span, from the earlier build */
     var target = T0, cur = null, lastFt = -1, ticking = false;
   
     var clamp = function (x) { return Math.min(1, Math.max(0, x)); };
@@ -2023,6 +2023,7 @@ mountArtboard('tpl', 'app', Component);
     stops = []; pinned = [];
     Array.prototype.forEach.call(document.querySelectorAll('section'), function (s) {
       if (!s.offsetHeight || (s.parentElement && s.parentElement.closest('section')) || s.closest('header,footer,.sheet')) return;
+      if (s.id === 'updates' || s.id === 'reserve') return;   /* Updates and the contact form scroll freely: no stops */   /* Updates and the contact form scroll freely: no stops */
       var top = s.getBoundingClientRect().top + y0();
       var h = s.offsetHeight, end = top + h - vh;
       var isPinned = Array.prototype.some.call(s.querySelectorAll('*'), function (el) { return getComputedStyle(el).position === 'sticky'; });
@@ -2041,48 +2042,48 @@ mountArtboard('tpl', 'app', Component);
   };
   var go = function (t) {
     busy = true; target = t;
-    clearTimeout(busyTimer); busyTimer = setTimeout(function () { busy = false; target = null; }, 1500);
+    clearTimeout(busyTimer); busyTimer = setTimeout(function () { busy = false; target = null; }, 800);
     window.scrollTo({ top: t, behavior: 'smooth' });
   };
 
+  var settleT = 0;
   window.addEventListener('scroll', function () {
-    if (busy && target !== null && Math.abs(y0() - target) < 3) { busy = false; target = null; }
+    if (!busy || target === null) return;
+    if (Math.abs(y0() - target) < 3) { busy = false; target = null; clearTimeout(settleT); return; }
+    clearTimeout(settleT); settleT = setTimeout(function () { busy = false; target = null; }, 150);
   }, { passive: true });
 
   /* mouse wheel / trackpad: one downward gesture moves to the next stop */
+  /* a trackpad keeps sending small wheel events for a while after a swipe (the tail). A new swipe is either a pause
+     of 300 ms or a sharp rise in movement; a tail only fades. One new swipe = one section. */
+  var lastWheel = 0, prevAbs = 0;
   window.addEventListener('wheel', function (e) {
     if (e.defaultPrevented || e.deltaY <= 0) return;
-    if (busy) { e.preventDefault(); return; }
+    var now = Date.now(), a = Math.abs(e.deltaY);
+    var gap = now - lastWheel, rising = a > prevAbs * 1.6 && a >= 4;
+    lastWheel = now; prevAbs = a;
     var y = y0();
     if (inPinned(y)) return;
     var t = nextStop(y);
     if (t == null) return;
     e.preventDefault();
+    if (busy || !(gap > 300 || rising)) return;
     go(t);
   }, { passive: false });
 
-  /* touch: a swipe up (page moves down) settles on the nearest stop after where the swipe started */
-  var tStart = null;
-  window.addEventListener('touchstart', function (e) { tStart = { y: e.touches[0].clientY, s: y0() }; }, { passive: true });
+  /* touch: one swipe up moves exactly one stop; the page's own momentum is held back so it cannot carry past it */
+  var tS = null;
+  window.addEventListener('touchstart', function (e) { var y = y0(); tS = { y: e.touches[0].clientY, s: y, snap: !inPinned(y) }; }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    if (!tS || !tS.snap) return;
+    if (tS.y - e.touches[0].clientY > 1 && nextStop(tS.s) != null && e.cancelable) e.preventDefault();
+  }, { passive: false });
   window.addEventListener('touchend', function (e) {
-    if (!tStart) return;
-    var st = tStart; tStart = null;
-    if (busy || !e.changedTouches || !e.changedTouches.length) return;
-    if (st.y - e.changedTouches[0].clientY < 40 || inPinned(st.s)) return;
-    if (nextStop(st.s) == null) return;
-    var last = -1, quiet = 0, n = 0;
-    var settle = setInterval(function () {
-      n++;
-      var y = y0();
-      if (y === last) quiet++; else quiet = 0;
-      last = y;
-      if (quiet >= 4 || n > 60) {
-        clearInterval(settle);
-        var best = null;
-        stops.forEach(function (s) { if (s > st.s + 4 && (best === null || Math.abs(s - y) < Math.abs(best - y))) best = s; });
-        if (best !== null && Math.abs(best - y0()) > 3) go(best);
-      }
-    }, 60);
+    var st = tS; tS = null;
+    if (!st || !st.snap || busy || !e.changedTouches || !e.changedTouches.length) return;
+    if (st.y - e.changedTouches[0].clientY < 30) return;
+    var t = nextStop(st.s);
+    if (t != null) go(t);
   }, { passive: true });
 
   var rebuild = function () { clearTimeout(rebuildTimer); rebuildTimer = setTimeout(build, 250); };

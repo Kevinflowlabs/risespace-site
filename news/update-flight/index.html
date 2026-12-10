@@ -541,5 +541,20 @@ h1 + p,h1 + .lede{margin-left:6px!important}
   solid();
 })();
 </script>
+<script>
+/* Scrolling about 30% less sensitive with a mouse wheel or trackpad. Scrollable panels and pinch-zoom are left alone. */
+(function () {
+  window.addEventListener('wheel', function (e) {
+    if (e.defaultPrevented || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    for (var el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement); el && el !== document.body; el = el.parentElement) {
+      var cs = getComputedStyle(el);
+      if (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 2) return;
+    }
+    var d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+    e.preventDefault();
+    window.scrollBy({ top: d * 0.7, behavior: 'instant' });
+  }, { passive: false });
+})();
+</script>
 </body>
 </html>
