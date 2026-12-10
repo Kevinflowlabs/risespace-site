@@ -2028,7 +2028,8 @@ mountArtboard('tpl', 'app', Component);
       var h = s.offsetHeight, end = top + h - vh;
       var isPinned = Array.prototype.some.call(s.querySelectorAll('*'), function (el) { return getComputedStyle(el).position === 'sticky'; });
       stops.push(top);
-      if (h > vh * 1.05 && end > top + 2) { stops.push(end); if (isPinned) pinned.push([top, end]); }
+      if (h > vh * 1.05 && end > top + vh * 0.5) { stops.push(end); if (isPinned) pinned.push([top, end]); }   /* a bottom stop only when it is half a screen or more below the top */
+      else if (isPinned && end > top + 2) pinned.push([top, end]);
     });
     stops.sort(function (a, b) { return a - b; });
   }
@@ -2037,7 +2038,7 @@ mountArtboard('tpl', 'app', Component);
     return false;
   };
   var nextStop = function (y) {
-    for (var i = 0; i < stops.length; i++) if (stops[i] > y + 4) return stops[i];
+    for (var i = 0; i < stops.length; i++) if (stops[i] > y + Math.max(4, window.innerHeight * 0.15)) return stops[i];   /* ignore stops that are only a sliver ahead */
     return null;
   };
   var go = function (t) {
@@ -2062,6 +2063,7 @@ mountArtboard('tpl', 'app', Component);
     var now = Date.now(), a = Math.abs(e.deltaY);
     var gap = now - lastWheel, rising = a > prevAbs * 1.6 && a >= 4;
     lastWheel = now; prevAbs = a;
+    if (gap > 300 || rising) build();   /* stops follow the layout as it is now */
     var y = y0();
     if (inPinned(y)) return;
     var t = nextStop(y);
@@ -2073,7 +2075,7 @@ mountArtboard('tpl', 'app', Component);
 
   /* touch: one swipe up moves exactly one stop; the page's own momentum is held back so it cannot carry past it */
   var tS = null;
-  window.addEventListener('touchstart', function (e) { var y = y0(); tS = { y: e.touches[0].clientY, s: y, snap: !inPinned(y) }; }, { passive: true });
+  window.addEventListener('touchstart', function (e) { build(); var y = y0(); tS = { y: e.touches[0].clientY, s: y, snap: !inPinned(y) }; }, { passive: true });
   window.addEventListener('touchmove', function (e) {
     if (!tS || !tS.snap) return;
     if (tS.y - e.touches[0].clientY > 1 && nextStop(tS.s) != null && e.cancelable) e.preventDefault();
